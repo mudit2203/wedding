@@ -4,7 +4,8 @@ import './Illustration.css'
 /*
  * Hand-painted figures used as small accents: the bride, the groom and a trio
  * of folk musicians. Each is a transparent cut-out in /images/illustrations,
- * in two widths, as AVIF with a WebP fallback.
+ * in two widths, as WebP (AVIF was dropped: some browsers failed to decode
+ * its transparency).
  */
 const art = {
   bride: { widths: [300, 600], ratio: 600 / 655 },
@@ -12,8 +13,8 @@ const art = {
   musicians: { widths: [480, 960], ratio: 960 / 601 },
 }
 
-const srcSet = (name, type) =>
-  art[name].widths.map((width) => `/images/illustrations/${name}-${width}.${type} ${width}w`).join(', ')
+const srcSet = (name) =>
+  art[name].widths.map((width) => `/images/illustrations/${name}-${width}.webp ${width}w`).join(', ')
 
 /**
  * `motion` adds a gentle loop once the figure is in view: 'sway' (a lehenga
@@ -36,10 +37,9 @@ export default function Illustration({ name, sizes, motion, from, flip = false, 
   return (
     <div ref={ref} className={classes.filter(Boolean).join(' ')} aria-hidden="true">
       <picture>
-        <source type="image/avif" srcSet={srcSet(name, 'avif')} sizes={sizes} />
         <img
           src={`/images/illustrations/${name}-${widths[0]}.webp`}
-          srcSet={srcSet(name, 'webp')}
+          srcSet={srcSet(name)}
           sizes={sizes}
           alt=""
           loading="lazy"
