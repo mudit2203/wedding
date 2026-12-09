@@ -1,4 +1,5 @@
 .footer {
+  position: relative;
   padding-block: var(--space-8) var(--space-7);
   background: var(--olive-deep);
   color: var(--sage-light);
@@ -73,4 +74,35 @@
   width: clamp(6rem, 4rem + 5vw, 9rem);
   margin-inline: auto;
   opacity: 0.8;
+}
+
+/* Folk musicians close the page: centred on phones, bottom left on wide screens. */
+.footer__scene {
+  --illustration-shadow: 0 8px 14px rgb(0 0 0 / 0.28);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  max-width: 22rem;
+  margin: var(--space-7) auto 0;
+  padding-inline: var(--gutter);
+}
+
+.footer__musicians {
+  width: 9rem;
+}
+
+@media (min-width: 80rem) {
+  .footer__scene {
+    position: absolute;
+    inset: auto 0 var(--space-7);
+    max-width: none;
+    justify-content: flex-start;
+    margin: 0;
+    padding-inline: var(--space-7);
+    pointer-events: none;
+  }
+
+  .footer__musicians {
+    width: 13rem;
+  }
 }
