@@ -34,6 +34,17 @@ const sangeet = {
   night: true,
 }
 
+const tilak = {
+  id: 'tilak',
+  name: 'Tilak',
+  hindi: 'तिलक',
+  side: 'Both families',
+  time: '5:00 PM',
+  ...palace,
+  about: 'The bride’s family marks the groom’s forehead with tilak and welcomes him as their own.',
+  sky: ['#f6c79a', '#d9828f'],
+}
+
 const haldi = {
   id: 'haldi',
   name: 'Haldi Carnival',
@@ -136,7 +147,7 @@ export const sides = {
           sky: ['#efe0c4', '#d9b88a'],
         },
       ]),
-      day26([sangeet]),
+      day26([tilak, sangeet]),
       day27([
         haldi,
         {
@@ -200,16 +211,7 @@ export const sides = {
             'The potter’s wheel is worshipped, and the maternal uncles arrive with the bhat: gifts and blessings that honour a mother and her brothers.',
           sky: ['#fbe9c8', '#f1c27d'],
         },
-        {
-          id: 'tilak',
-          name: 'Tilak',
-          hindi: 'तिलक',
-          side: 'Groom’s family',
-          time: '5:00 PM',
-          ...palace,
-          about: 'The bride’s family marks the groom’s forehead with tilak and welcomes him as their own.',
-          sky: ['#f6c79a', '#d9828f'],
-        },
+        tilak,
         sangeet,
       ]),
       day27([
