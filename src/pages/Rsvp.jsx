@@ -176,7 +176,7 @@ export default function Rsvp() {
                     <div className="field">
                       <label htmlFor="rsvp-guests">Guests, including you</label>
                       <select id="rsvp-guests" name="guests" defaultValue="1">
-                        {[1, 2, 3, 4, 5, 6].map((count) => (
+                        {Array.from({ length: wedding.rsvpMaxGuests }, (_, i) => i + 1).map((count) => (
                           <option key={count}>{count}</option>
                         ))}
                       </select>
