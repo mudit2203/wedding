@@ -4,21 +4,43 @@
  * are shared, so they are written once below and placed on both sides.
  *
  * `sky` sets the colour of the painted sky behind each event card to match its
- * time of day. `dressCode` links to an entry in dressCodes.js. `directions` is
- * a Google Maps link, or null where there is none.
+ * time of day. `dressCode` links to an entry in dressCodes.js. `venue` is one
+ * of `venues` below.
  */
 import { wedding } from './wedding.js'
 
-const palace = { venue: wedding.venue.name, directions: wedding.venue.directionsUrl }
-const brideHome = {
-  venue: '12 Hornstays, Ashok Vihar, Jhotwara Road, Jaipur',
-  directions: 'https://share.google/ZQHajDK35hli1iIY8',
+/* Every venue once. `directions` is a Google Maps link, or null for now. */
+export const venues = {
+  palace: {
+    id: 'palace',
+    name: wedding.venue.name,
+    area: wedding.venue.address,
+    directions: wedding.venue.directionsUrl,
+  },
+  hornstays: {
+    id: 'hornstays',
+    name: '12 Hornstays',
+    area: 'Ashok Vihar, Jhotwara Road, Jaipur',
+    directions: 'https://share.google/ZQHajDK35hli1iIY8',
+  },
+  gulabiNagari: {
+    id: 'gulabi-nagari',
+    name: 'Gulabi Nagari Restaurant & Banquet',
+    area: 'Bani Park, Jaipur',
+    directions: 'https://maps.app.goo.gl/eoN1PtH26cVhWYZx9',
+  },
+  groomHome: {
+    id: 'groom-home',
+    name: 'The groom’s residence',
+    area: 'Address to be shared',
+    directions: null,
+  },
 }
-const gulabiNagari = {
-  venue: 'Gulabi Nagari Restaurant & Banquet, Bani Park, Jaipur',
-  directions: 'https://maps.app.goo.gl/eoN1PtH26cVhWYZx9',
-}
-const groomHome = { venue: 'At the groom’s residence', directions: null }
+
+const palace = { venue: venues.palace }
+const brideHome = { venue: venues.hornstays }
+const gulabiNagari = { venue: venues.gulabiNagari }
+const groomHome = { venue: venues.groomHome }
 
 /* The palace events both families share. */
 const sangeet = {
@@ -55,19 +77,6 @@ const haldi = {
   about: 'Turmeric, marigolds and a morning of colour to bless the couple before the wedding.',
   dressCode: 'haldi',
   sky: ['#fff1c9', '#f6c453'],
-}
-
-const dinner = {
-  id: 'dinner',
-  name: 'Dinner',
-  hindi: 'प्रीतिभोज',
-  side: 'Everyone',
-  time: '8:00 PM',
-  ...palace,
-  about: 'A wedding feast under the palace lights, while the evening settles in.',
-  dressCode: 'wedding',
-  sky: ['#8c5a6e', '#3f3550'],
-  night: true,
 }
 
 const panigrahan = {
@@ -158,7 +167,6 @@ export const sides = {
           side: 'Everyone',
           about: 'The groom arrives with dhol, band and dancing, and is welcomed by the bride’s family.',
         },
-        dinner,
         panigrahan,
       ]),
     ],
@@ -224,7 +232,6 @@ export const sides = {
           side: 'Everyone',
           about: 'The groom rides out with dhol, band and dancing, and the baraat makes its way to the bride.',
         },
-        dinner,
         panigrahan,
       ]),
     ],
@@ -232,6 +239,19 @@ export const sides = {
 }
 
 export const sideOrder = ['groom', 'bride']
+
+/*
+ * The couple picture for the side chooser, split between the two arches.
+ * `split` is where, across the picture's width, the groom's half ends.
+ * While it is null, each arch shows its own painting instead.
+ */
+export const coupleArt = null
+// e.g. { src: '/images/sides/couple-1200.webp', width: 1200, height: 1200, split: '57%' }
+
+/* The venues one side's guests will visit, in the order they first come up. */
+export const venuesFor = (side) => [
+  ...new Map(side.days.flatMap((day) => day.events.map((event) => [event.venue.id, event.venue]))).values(),
+]
 
 /*
  * Every event once, in date order, for the RSVP form. Shared events appear on

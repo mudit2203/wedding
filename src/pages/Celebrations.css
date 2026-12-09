@@ -202,18 +202,54 @@
   color: var(--olive-deep);
 }
 
-.postcard__map {
+.postcard__venue {
   display: block;
-  margin-top: var(--space-1);
-  font-family: var(--font-sans);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  color: var(--crimson);
-  text-underline-offset: 3px;
+  font-weight: 600;
 }
 
-.postcard__map--soon {
+.postcard__area {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.9em;
+  color: var(--text-soft);
+}
+
+/* Get directions: a solid pill, easy to spot and to tap. */
+.directions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0 var(--space-5) 0 var(--space-4);
+  border-radius: 999px;
+  background: var(--crimson);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px -8px rgb(159 43 62 / 0.6);
+  transition:
+    background 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+
+.directions:hover,
+.directions:focus-visible {
+  background: #86213a;
+  transform: translateY(-1px);
+}
+
+.directions--soon {
+  min-height: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
   color: var(--sage-mid);
+  text-transform: none;
+  letter-spacing: 0.06em;
 }
 
 .postcard__dress {
@@ -420,5 +456,169 @@
   .side-card__arch,
   .side-card__figure img {
     transition: none;
+  }
+}
+
+/* Where to find us: each venue of this side, with directions up front. */
+.side-venues {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.side-venues__title {
+  color: var(--gold);
+}
+
+.side-venues__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.venue-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-5);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gulabi);
+  box-shadow: var(--shadow-soft);
+}
+
+.venue-card .directions {
+  grid-column: 2;
+  margin-top: var(--space-2);
+}
+
+.venue-card__pin {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--blush);
+  color: var(--crimson);
+}
+
+.venue-card__pin svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.venue-card__name {
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--olive-deep);
+}
+
+.venue-card__area {
+  color: var(--text-soft);
+}
+
+.venue-card__when {
+  margin-top: var(--space-1);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* The couple picture, divided into the groom's half and the bride's half. */
+.couple-chooser {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5) var(--space-3);
+  max-width: 38rem;
+  padding-block: var(--space-8) var(--space-9);
+}
+
+.couple-chooser__frame {
+  position: relative;
+  grid-column: 1 / -1;
+  overflow: hidden;
+  border-radius: 999px 999px var(--radius) var(--radius);
+  background: linear-gradient(90deg, var(--sage-light) var(--split), var(--blush) var(--split));
+  box-shadow: var(--shadow-soft);
+}
+
+/* A thin gold line inside the arch, and a hairline where the two sides meet. */
+.couple-chooser__frame::before,
+.couple-chooser__frame::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.couple-chooser__frame::before {
+  inset: 8px;
+  z-index: 2;
+  border: 1px solid rgb(184 145 63 / 0.45);
+  border-radius: inherit;
+}
+
+.couple-chooser__frame::after {
+  top: 12%;
+  bottom: 4%;
+  left: var(--split);
+  border-left: 1px dashed rgb(184 145 63 / 0.4);
+}
+
+.couple-chooser__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 8% 4% 2%;
+  mix-blend-mode: multiply;
+}
+
+/* Each half is a link; pointing at one softly veils the other. */
+.couple-chooser__half {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--split);
+  z-index: 1;
+  transition: background 0.4s var(--ease);
+}
+
+.couple-chooser__half--bride {
+  inset: 0 0 0 var(--split);
+  width: auto;
+}
+
+.couple-chooser:has([data-side='groom']:hover) .couple-chooser__half--bride,
+.couple-chooser:has([data-side='groom']:focus-visible) .couple-chooser__half--bride,
+.couple-chooser:has([data-side='bride']:hover) .couple-chooser__half--groom,
+.couple-chooser:has([data-side='bride']:focus-visible) .couple-chooser__half--groom {
+  background: rgb(251 248 236 / 0.6);
+}
+
+.couple-chooser__label {
+  justify-items: center;
+  padding-inline: var(--space-2);
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+.couple-chooser__label:focus-visible {
+  outline: 2px solid var(--crimson);
+  outline-offset: 4px;
+}
+
+@media (max-width: 36rem) {
+  .couple-chooser .side-card__name {
+    font-size: var(--step-1);
+  }
+
+  .couple-chooser .side-card__meta {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
   }
 }
