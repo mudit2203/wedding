@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Illustration from '../components/Illustration.jsx'
 import Monogram from '../components/Monogram.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import { Birds, Shutters } from '../components/Scenery.jsx'
@@ -101,6 +102,7 @@ export default function Celebrations() {
                   {day.weekday}, {day.date}
                 </h2>
               </div>
+              {day.art && <Illustration name={day.art} motion="bob" className="day__art" sizes="(min-width: 52rem) 11rem, 7rem" />}
             </Reveal>
             <div className="day__events">
               {day.events.map((event) => (

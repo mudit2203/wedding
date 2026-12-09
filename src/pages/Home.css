@@ -68,6 +68,11 @@
   color: var(--olive-deep);
 }
 
+.invitation__address {
+  margin-top: calc(-1 * var(--space-1));
+  color: var(--olive-deep);
+}
+
 @media (max-width: 40rem) {
   .invitation__couple {
     grid-template-columns: 1fr;

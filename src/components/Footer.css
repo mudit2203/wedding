@@ -33,6 +33,8 @@
 }
 
 .footer__meta {
+  display: grid;
+  gap: var(--space-1);
   color: var(--sage);
 }
 

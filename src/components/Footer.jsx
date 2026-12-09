@@ -16,7 +16,10 @@ export default function Footer() {
           {wedding.bride} &amp; {wedding.groom}
         </p>
         <p className="eyebrow footer__meta">
-          {wedding.dateLabel} · {wedding.venue.name}, {wedding.city}
+          <span>{wedding.dateLabel}</span>
+          <span>
+            {wedding.venue.name}, {wedding.venue.address}
+          </span>
         </p>
         <nav className="footer__links" aria-label="Footer">
           <Link to="/" viewTransition>

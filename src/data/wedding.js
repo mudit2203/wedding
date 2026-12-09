@@ -12,13 +12,14 @@ export const wedding = {
   dateLabel: 'Wednesday, 27 January 2027',
   dateShort: '27 · 01 · 2027',
   celebrationDates: '24 – 27 January 2027',
-  rsvpBy: '31 December 2026', // Placeholder
+  rsvpBy: '15 January 2027',
+  rsvpMaxGuests: 10,
 
   venue: {
     name: 'Roop Garh Palace',
-    city: 'Jaipur, Rajasthan',
+    address: 'Opp. Amity University, Delhi Road, Jaipur',
     directionsUrl: 'https://maps.app.goo.gl/xgCt9SBRPEksyXd58',
-    mapQuery: 'Roop Garh Palace, Jaipur',
+    mapQuery: 'Roop Garh Palace, Opp. Amity University, Delhi Road, Jaipur',
     dates: '26 – 27 January 2027',
   },
 
@@ -33,10 +34,15 @@ export const wedding = {
     english: 'We joyfully invite you to celebrate the wedding of',
   },
 
-  // Placeholder: parents' names to be confirmed by the families.
   families: {
-    bride: { hindi: 'श्रीमती एवं श्री ___ की सुपुत्री', english: 'Daughter of Mrs & Mr ___' },
-    groom: { hindi: 'श्रीमती एवं श्री ___ के सुपुत्र', english: 'Son of Mrs & Mr ___' },
+    bride: {
+      hindi: 'श्री विष्णु कुमार शर्मा एवं श्रीमती अंजना शर्मा की सुपुत्री',
+      english: 'Daughter of Mr Vishnu Kumar Sharma & Mrs Anjana Sharma',
+    },
+    groom: {
+      hindi: 'श्री रामनिवास गोयल एवं श्रीमती सुनीता अग्रवाल के सुपुत्र',
+      english: 'Son of Mr Ramniwas Goyal & Mrs Sunita Agarwal',
+    },
   },
 }
 
@@ -44,6 +50,7 @@ export const wedding = {
 export const contacts = [
   { name: 'Vishnu Kumar Sharma', role: 'Bride’s father', roleHindi: 'वधू के पिता', phone: '9829344740' },
   { name: 'Mudit Sharma', role: 'Bride’s brother', roleHindi: 'वधू के भाई', phone: '9983444740' },
+  { name: 'Ramniwas Goyal', role: 'Groom’s father', roleHindi: 'वर के पिता', phone: '9413339278' },
   { name: 'Himanshu Goyal', role: 'The groom', roleHindi: 'वर', phone: '8559856991' },
 ]
 
