@@ -41,7 +41,6 @@ export default function Footer() {
       </div>
       <div className="footer__scene">
         <Illustration name="musicians" motion="bob" from="left" className="footer__musicians" sizes="(min-width: 80rem) 13rem, 9rem" />
-        <Illustration name="bride" motion="sway" from="right" className="footer__bride" sizes="(min-width: 80rem) 10rem, 7rem" />
       </div>
     </footer>
   )

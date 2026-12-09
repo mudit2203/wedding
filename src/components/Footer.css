@@ -76,12 +76,12 @@
   opacity: 0.8;
 }
 
-/* Folk musicians and the twirling bride close the page, one on each side. */
+/* Folk musicians close the page: centred on phones, bottom left on wide screens. */
 .footer__scene {
   --illustration-shadow: 0 8px 14px rgb(0 0 0 / 0.28);
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
+  justify-content: center;
   max-width: 22rem;
   margin: var(--space-7) auto 0;
   padding-inline: var(--gutter);
@@ -91,26 +91,18 @@
   width: 9rem;
 }
 
-.footer__bride {
-  width: 7rem;
-}
-
 @media (min-width: 80rem) {
   .footer__scene {
     position: absolute;
     inset: auto 0 var(--space-7);
     max-width: none;
+    justify-content: flex-start;
     margin: 0;
-    /* Extra room on the right keeps the bride clear of the floating sound button. */
-    padding-inline: var(--space-7) 7rem;
+    padding-inline: var(--space-7);
     pointer-events: none;
   }
 
   .footer__musicians {
     width: 13rem;
-  }
-
-  .footer__bride {
-    width: 10rem;
   }
 }
