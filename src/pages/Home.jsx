@@ -48,7 +48,7 @@ function Invitation() {
     <section className="invitation section">
       <div className="narrow invitation__inner">
         <Reveal className="invitation__deity">
-          <img src="/images/blessing/govind-dev-ji.webp" alt="Shri Govind Dev Ji" loading="lazy" width="495" height="619" />
+          <img src="/images/blessing/govind-dev-ji-320.webp" alt="Shri Govind Dev Ji" loading="lazy" width="320" height="400" />
         </Reveal>
         <Reveal>
           <p className="hindi invitation__hindi">{invocation.blessingHindi}</p>

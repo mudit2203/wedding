@@ -141,10 +141,18 @@ const scene = (name, widths) => ({
   srcSet: widths.map((width) => `/images/gathbandhan/${name}-${width}.webp ${width}w`).join(', '),
 })
 
-function Scene({ sizes }) {
+function Scene({ sizes, lazy }) {
   return (
     <span className="side-card__scene" aria-hidden="true">
-      <img {...scene('scene', [900, 1800])} sizes={sizes} alt="" width="900" height="611" decoding="async" />
+      <img
+        {...scene('scene', [900, 1800])}
+        sizes={sizes}
+        alt=""
+        width="900"
+        height="611"
+        loading={lazy ? 'lazy' : undefined}
+        decoding="async"
+      />
     </span>
   )
 }
@@ -183,7 +191,7 @@ function SideCard({ side, compact = false, tied = false }) {
       className={`side-card side-card--${side.id} ${compact ? 'side-card--compact' : ''}`}
     >
       <span className="side-card__arch">
-        <Scene sizes={compact ? '12rem' : '(min-width: 52rem) 56rem, 110vw'} />
+        <Scene sizes={compact ? '12rem' : '(min-width: 52rem) 56rem, 110vw'} lazy={compact} />
         {tied && <Knot />}
       </span>
       <span className="side-card__text">
