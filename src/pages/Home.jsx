@@ -85,6 +85,18 @@ function Invitation() {
           </div>
         </Unroll>
       </div>
+      {/* Marigold, brass and terracotta, standing on the edge of the green band below. Still, by request. */}
+      <img
+        className="invitation__decor"
+        src="/images/decor/marigold-brass-300.webp"
+        srcSet="/images/decor/marigold-brass-300.webp 300w, /images/decor/marigold-brass-600.webp 600w"
+        sizes="(min-width: 56rem) 18rem, 8rem"
+        alt=""
+        width="300"
+        height="557"
+        loading="lazy"
+        decoding="async"
+      />
     </section>
   )
 }
