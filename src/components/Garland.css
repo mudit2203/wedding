@@ -38,7 +38,7 @@
   display: flex;
   justify-content: space-between;
   margin: 0;
-  padding: 0 0.4rem;
+  padding: 0 0.7rem;
   list-style: none;
 }
 
@@ -81,7 +81,8 @@
 .garland__strand {
   position: absolute;
   top: 0.5rem;
-  left: clamp(0.6rem, var(--x), calc(100% - 0.6rem));
+  /* Keep the outer strands, even mid-swing, inside the screen so phones never scroll sideways. */
+  left: clamp(calc(var(--flower) / 2 + 0.5rem), var(--x), calc(100% - var(--flower) / 2 - 0.5rem));
   width: var(--flower);
   translate: -50% 0;
   transform-origin: 50% 0;
