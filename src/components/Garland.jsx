@@ -20,55 +20,11 @@ function seeded(seed) {
 }
 
 /*
- * One frilly petal, fanning out from radius r0 to r1 around angle `a`,
- * with a crinkled outer edge like a real genda petal.
+ * The flowers are painted once as small images (yellow and orange genda, and a
+ * rani pink rose) instead of being drawn from hundreds of SVG petals each time:
+ * the garland looks the same and costs the browser far less to paint.
  */
-function petal(a, half, r0, r1, rand) {
-  const at = (angle, r) => `${(r * Math.cos(angle)).toFixed(2)} ${(r * Math.sin(angle)).toFixed(2)}`
-  const reach = r1 * (0.94 + rand() * 0.1)
-  const bumps = 3
-  let d = `M ${at(a - half * 0.55, r0)} L ${at(a - half, reach * 0.9)}`
-  for (let i = 0; i < bumps; i++) {
-    const from = a - half + (2 * half * i) / bumps
-    const to = a - half + (2 * half * (i + 1)) / bumps
-    d += ` Q ${at((from + to) / 2, reach * 1.08)} ${at(to, reach * (i === bumps - 1 ? 0.9 : 0.97))}`
-  }
-  return `${d} L ${at(a + half * 0.55, r0)} Z`
-}
-
-// Rings of petals from the outside in: [outer radius, inner radius, petal count].
-const RINGS = [
-  [12, 6, 17],
-  [10, 4.6, 14],
-  [7.8, 3, 11],
-  [5.4, 1.2, 8],
-  [3, 0, 5],
-]
-
-const SHADES = {
-  yellow: ['#ec9f16', '#f4b222', '#f8c234', '#f3ad1e', '#e39410'],
-  orange: ['#e2691a', '#ec7d24', '#f18f30', '#e5741b', '#d35d10'],
-}
-
-function flowerPetals(seed) {
-  const rand = seeded(seed)
-  return RINGS.map(([r1, r0, count], ring) => {
-    const turn = rand() * Math.PI
-    const half = (Math.PI / count) * 1.15
-    return Array.from({ length: count }, (_, i) => ({
-      ring,
-      light: i % 2 === 0,
-      d: petal(turn + (i / count) * Math.PI * 2 + (rand() - 0.5) * 0.2, half, r0, r1, rand),
-    }))
-  }).flat()
-}
-
-const FLOWERS = [
-  { key: 'yellow-a', tone: 'yellow', petals: flowerPetals(11) },
-  { key: 'yellow-b', tone: 'yellow', petals: flowerPetals(29) },
-  { key: 'orange-a', tone: 'orange', petals: flowerPetals(47) },
-  { key: 'orange-b', tone: 'orange', petals: flowerPetals(83) },
-]
+const FLOWERS = ['yellow-a', 'yellow-b', 'orange-a', 'orange-b', 'rose']
 
 const STRANDS = 25
 const GAP = 14
@@ -100,38 +56,6 @@ const strands = Array.from({ length: STRANDS }, (_, index) => {
     drop: Math.abs(index - (STRANDS - 1) / 2) * 0.06,
   }
 })
-
-function Flower({ id, flower }) {
-  const shades = SHADES[flower.tone]
-  return (
-    <symbol id={`${id}-${flower.key}`} viewBox="-13 -13 26 26" overflow="visible">
-      {flower.petals.map((p, i) => (
-        <path
-          key={i}
-          d={p.d}
-          fill={shades[p.ring]}
-          stroke={shades[Math.min(4, p.ring + 1)]}
-          strokeWidth="0.35"
-          opacity={p.light ? 1 : 0.92}
-        />
-      ))}
-      <circle r="12.5" fill={`url(#${id}-shade)`} />
-    </symbol>
-  )
-}
-
-function Rose({ id }) {
-  return (
-    <symbol id={`${id}-rose`} viewBox="-13 -13 26 26" overflow="visible">
-      <circle r="10.5" fill="#a8213f" />
-      <path d="M-9 2 C -9 -8, 4 -11, 9 -3 C 4 -6, -4 -6, -9 2 Z" fill="#c8306e" />
-      <path d="M9 -1 C 10 8, -3 11, -9 5 C -3 7, 5 5, 9 -1 Z" fill="#b8285a" />
-      <path d="M-5 -1 C -4 -6, 4 -6, 5 -1 C 3 3, -3 3, -5 -1 Z" fill="#d9467f" />
-      <path d="M-2 -1 C -1 -3, 2 -3, 2 0" fill="none" stroke="#7d1631" strokeWidth="0.8" />
-      <circle r="11" fill={`url(#${id}-shade)`} />
-    </symbol>
-  )
-}
 
 export default function Garland({ className = '' }) {
   const id = useId().replace(/:/g, '')
@@ -180,18 +104,15 @@ export default function Garland({ className = '' }) {
     <div ref={ref} className={`garland ${className}`.trim()} aria-hidden="true">
       <svg className="garland__defs" width="0" height="0">
         <defs>
-          <radialGradient id={`${id}-shade`}>
-            <stop offset="0.45" stopColor="#fff3c4" stopOpacity="0.25" />
-            <stop offset="1" stopColor="#8a3d06" stopOpacity="0.28" />
-          </radialGradient>
           <linearGradient id={`${id}-leaf`} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#7d9b3c" />
             <stop offset="1" stopColor="#3f5a26" />
           </linearGradient>
-          {FLOWERS.map((flower) => (
-            <Flower key={flower.key} id={id} flower={flower} />
+          {FLOWERS.map((name) => (
+            <symbol key={name} id={`${id}-${name}`} viewBox="-13 -13 26 26" overflow="visible">
+              <image href={`/images/garland/${name}.webp`} x="-14" y="-14" width="28" height="28" />
+            </symbol>
           ))}
-          <Rose id={id} />
         </defs>
       </svg>
 

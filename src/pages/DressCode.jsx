@@ -72,7 +72,7 @@ export default function DressCode() {
       <PageHeader
         art="rajnigandha"
         hindi="पहनावा"
-        title="What to Wear"
+        title="Wardrobe Guide"
         intro="A little guide to help you dress for each celebration. Colours are suggestions, not rules. Come as you are, and come comfortable."
       >
         <nav className="day-links dress-links" aria-label="Events">

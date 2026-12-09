@@ -202,18 +202,54 @@
   color: var(--olive-deep);
 }
 
-.postcard__map {
+.postcard__venue {
   display: block;
-  margin-top: var(--space-1);
-  font-family: var(--font-sans);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  color: var(--crimson);
-  text-underline-offset: 3px;
+  font-weight: 600;
 }
 
-.postcard__map--soon {
+.postcard__area {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.9em;
+  color: var(--text-soft);
+}
+
+/* Get directions: a solid pill, easy to spot and to tap. */
+.directions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0 var(--space-5) 0 var(--space-4);
+  border-radius: 999px;
+  background: var(--crimson);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px -8px rgb(159 43 62 / 0.6);
+  transition:
+    background 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+
+.directions:hover,
+.directions:focus-visible {
+  background: #86213a;
+  transform: translateY(-1px);
+}
+
+.directions--soon {
+  min-height: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
   color: var(--sage-mid);
+  text-transform: none;
+  letter-spacing: 0.06em;
 }
 
 .postcard__dress {
@@ -249,4 +285,349 @@
   .postcard__scene {
     min-height: 9rem;
   }
+}
+
+/*
+ * Side chooser: two palace arches with one watercolour running behind both.
+ *
+ * The painting is 2.4 arch-widths wide. The joined hands sit 1.3 arch-widths
+ * from its left edge, so placing it at -30% (plus half the gap) puts the
+ * hands exactly in the middle of the gap, and the bride's arch shows the same
+ * painting one arch-width plus one gap further along. The knot and petals
+ * layers are cut from the painting at the same scale, so they line up with it.
+ * Keep these numbers in step with the assets in /images/gathbandhan.
+ */
+.side-chooser {
+  --gap: clamp(var(--space-4), 4vw, var(--space-7));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  max-width: 50rem;
+  padding-block: var(--space-8) var(--space-9);
+}
+
+.side-card {
+  --wash: var(--sage-light);
+  --gap: 0px;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+.side-chooser .side-card {
+  --gap: clamp(var(--space-4), 4vw, var(--space-7));
+}
+
+.side-card--bride {
+  --wash: var(--blush);
+}
+
+.side-card__arch {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 999px 999px var(--radius) var(--radius);
+  background: radial-gradient(ellipse at 50% 90%, var(--paper) 0 35%, var(--wash) 85%);
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow 0.5s var(--ease);
+}
+
+/* A thin gold line just inside the arch, like the edge of a jharokha. */
+.side-card__arch::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgb(184 145 63 / 0.45);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.side-card__scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.side-card__scene img {
+  position: absolute;
+  bottom: 0;
+  left: calc(-30% + var(--gap) / 2);
+  width: 240%;
+  max-width: none;
+  height: auto;
+  /* The painting is on white paper: multiply lets the arch's wash show through. */
+  mix-blend-mode: multiply;
+  transform-origin: 54% 100%;
+  transition: scale 0.8s var(--ease);
+}
+
+.side-card--bride .side-card__scene img {
+  left: calc(-130% - var(--gap) / 2);
+  transform-origin: -46% 100%;
+}
+
+/* The knot and petals, over the gap, on top of both arches. */
+.gathbandhan {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.gathbandhan img {
+  position: absolute;
+  height: auto;
+}
+
+.gathbandhan__knot {
+  top: -9.28%;
+  left: calc(80% + var(--gap) / 2);
+  width: 40%;
+  transform-origin: 50% 0;
+}
+
+.gathbandhan__petals {
+  top: 66.79%;
+  left: calc(88.57% + var(--gap) / 2);
+  width: 22.86%;
+}
+
+/* Gentle motion: the arches settle toward each other, the knot sways, petals land. */
+@media (prefers-reduced-motion: no-preference) {
+  .side-chooser .side-card__arch {
+    animation: arch-settle 1.2s var(--ease) both;
+  }
+
+  .side-chooser .side-card--groom .side-card__arch {
+    --from: -10px;
+  }
+
+  .side-chooser .side-card--bride .side-card__arch {
+    --from: 10px;
+  }
+
+  .gathbandhan__knot {
+    animation:
+      knot-in 1s var(--ease) 0.5s both,
+      knot-sway 7s ease-in-out 1.5s infinite;
+  }
+
+  .gathbandhan__petals {
+    animation: petals-land 1.4s var(--ease) 0.9s both;
+  }
+
+  /* The knot travels with the groom's arch while it settles, then holds still. */
+  .side-chooser .side-card--groom .gathbandhan {
+    animation: arch-settle-back 1.2s var(--ease) both;
+  }
+}
+
+@keyframes arch-settle {
+  from {
+    opacity: 0;
+    translate: var(--from) 0;
+  }
+}
+
+@keyframes arch-settle-back {
+  from {
+    translate: 10px 0;
+  }
+}
+
+@keyframes knot-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+@keyframes knot-sway {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  50% {
+    rotate: 1.2deg;
+  }
+}
+
+@keyframes petals-land {
+  from {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+
+.side-card__text {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.side-card__hindi {
+  color: var(--gold);
+}
+
+.side-card__name {
+  font-family: var(--font-serif);
+  font-size: var(--step-2);
+  line-height: 1.1;
+  color: var(--olive-deep);
+}
+
+.side-card__meta {
+  display: grid;
+  font-size: 0.66rem;
+  color: var(--sage-mid);
+}
+
+.side-card__cta {
+  justify-self: center;
+  margin-top: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--crimson);
+  border-bottom: 1px solid currentColor;
+}
+
+.side-card__cta::after {
+  content: ' →';
+}
+
+/* Pointing at a side: its arch glows a little and its half of the painting leans in. */
+.side-card:hover .side-card__arch,
+.side-card:focus-visible .side-card__arch {
+  box-shadow: 0 1px 2px rgb(43 46 28 / 0.06), 0 22px 40px -16px rgb(43 46 28 / 0.32);
+}
+
+.side-card:hover .side-card__scene img,
+.side-card:focus-visible .side-card__scene img {
+  scale: 1.025;
+}
+
+.side-card:focus-visible {
+  outline: none;
+}
+
+.side-card:focus-visible .side-card__arch {
+  outline: 2px solid var(--crimson);
+  outline-offset: 4px;
+}
+
+@media (max-width: 36rem) {
+  .side-card {
+    gap: var(--space-3);
+  }
+
+  .side-card__name {
+    font-size: var(--step-1);
+  }
+
+  .side-card__meta {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* After a side's events: a small link across to the other side. */
+.side-switch {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+.side-card--compact {
+  grid-template-columns: 5rem auto;
+  align-items: center;
+  gap: var(--space-5);
+  text-align: left;
+}
+
+.side-card--compact .side-card__cta {
+  justify-self: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-card__arch,
+  .side-card__scene img {
+    transition: none;
+  }
+}
+
+/* Where to find us: each venue of this side, with directions up front. */
+.side-venues {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.side-venues__title {
+  color: var(--gold);
+}
+
+.side-venues__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.venue-stop {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-5);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gulabi);
+  box-shadow: var(--shadow-soft);
+}
+
+.venue-stop .directions {
+  grid-column: 2;
+  margin-top: var(--space-2);
+}
+
+.venue-stop__pin {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--blush);
+  color: var(--crimson);
+}
+
+.venue-stop__pin svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.venue-stop__name {
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--olive-deep);
+}
+
+.venue-stop__area {
+  color: var(--text-soft);
+}
+
+.venue-stop__when {
+  margin-top: var(--space-1);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
 }

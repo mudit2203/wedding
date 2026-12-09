@@ -22,13 +22,13 @@ const explore = [
     to: '/celebrations',
     hindi: 'उत्सव',
     title: 'Celebrations',
-    text: 'Four days of rituals, music and colour.',
+    text: 'Five days of rituals, music and colour, for both families.',
     image: '/images/venue/palace-evening-640.webp',
   },
   {
-    to: '/dress-code',
+    to: '/wardrobe-guide',
     hindi: 'पहनावा',
-    title: 'Dress Code',
+    title: 'Wardrobe Guide',
     text: 'What to wear to each event.',
     image: '/images/guide/rack-mayara.webp',
     contain: true,
@@ -48,7 +48,7 @@ function Invitation() {
     <section className="invitation section">
       <div className="narrow invitation__inner">
         <Reveal className="invitation__deity">
-          <img src="/images/blessing/govind-dev-ji.webp" alt="Shri Govind Dev Ji" loading="lazy" width="495" height="619" />
+          <img src="/images/blessing/govind-dev-ji-320.webp" alt="Shri Govind Dev Ji" loading="lazy" width="320" height="400" />
         </Reveal>
         <Reveal>
           <p className="hindi invitation__hindi">{invocation.blessingHindi}</p>
@@ -85,6 +85,18 @@ function Invitation() {
           </div>
         </Unroll>
       </div>
+      {/* Marigold, brass and terracotta, standing on the edge of the green band below. Still, by request. */}
+      <img
+        className="invitation__decor"
+        src="/images/decor/marigold-brass-300.webp"
+        srcSet="/images/decor/marigold-brass-300.webp 300w, /images/decor/marigold-brass-600.webp 600w"
+        sizes="(min-width: 56rem) 18rem, 8rem"
+        alt=""
+        width="300"
+        height="557"
+        loading="lazy"
+        decoding="async"
+      />
     </section>
   )
 }

@@ -1,5 +1,32 @@
 /* Invitation */
 
+.invitation {
+  position: relative;
+}
+
+/*
+ * The decor stands on the bottom edge of the section, so it meets the green
+ * countdown band. Beside the card when there is room; below it, small and to
+ * the right, on narrow screens, so it never sits on the card.
+ */
+.invitation__decor {
+  display: block;
+  width: 8rem;
+  height: auto;
+  margin: var(--space-6) var(--gutter) calc(-1 * var(--space-9)) auto;
+  pointer-events: none;
+}
+
+@media (min-width: 56rem) {
+  .invitation__decor {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 0;
+    width: clamp(9rem, calc((100vw - var(--measure)) / 2 - 2 * var(--gutter)), 18rem);
+    margin: 0;
+  }
+}
+
 .invitation__inner {
   display: grid;
   justify-items: center;
