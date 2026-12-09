@@ -1,0 +1,85 @@
+.illustration {
+  --drift: 0px;
+  opacity: 0;
+  transform: translate(var(--drift), 10px);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+  pointer-events: none;
+}
+
+.illustration--from-left {
+  --drift: -18px;
+}
+
+.illustration--from-right {
+  --drift: 18px;
+}
+
+.illustration.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* A soft ground shadow so the white clothes lift off the ivory page. */
+  filter: drop-shadow(0 6px 10px rgb(63 69 22 / 0.14));
+}
+
+.illustration--flip img {
+  transform: scaleX(-1);
+}
+
+/* The loop runs on the picture, so it never fights the fade-in above. */
+.illustration picture {
+  display: block;
+}
+
+.illustration--sway picture {
+  transform-origin: 50% 96%;
+}
+
+.illustration--sway.is-in picture {
+  animation: illustration-sway 7s ease-in-out 1s infinite;
+}
+
+.illustration--bob.is-in picture {
+  animation: illustration-bob 2.6s ease-in-out 1s infinite;
+}
+
+@keyframes illustration-sway {
+  0%,
+  100% {
+    transform: rotate(0deg) skewX(0deg);
+  }
+  35% {
+    transform: rotate(-1.4deg) skewX(1deg);
+  }
+  70% {
+    transform: rotate(1deg) skewX(-0.6deg);
+  }
+}
+
+@keyframes illustration-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .illustration {
+    opacity: 1;
+    transform: none;
+  }
+
+  .illustration picture {
+    animation: none !important;
+  }
+}

@@ -68,6 +68,7 @@ export const days = [
   {
     id: 'day-3',
     date: '26 January 2027',
+    art: 'musicians', // Folk musicians beside the day's heading, for Sangeet night
     dateHindi: '२६ जनवरी २०२७',
     weekday: 'Tuesday',
     events: [
