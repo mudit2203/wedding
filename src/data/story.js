@@ -6,7 +6,7 @@ export const chapters = [
     id: 'school',
     when: 'School years',
     title: 'Same school, different worlds',
-    text: 'We walked the same corridors for years, sat through the same assemblies and somehow never shared even a casual hi-hello. Looking back, the universe was just taking its time.',
+    text: 'We walked the same corridors for years and knew each other well enough, yet it never went beyond a quick hi-hello whenever our paths happened to cross. Looking back, the universe was just taking its time.',
     photo: null,
   },
   {
