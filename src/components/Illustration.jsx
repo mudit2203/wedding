@@ -2,13 +2,12 @@ import { useInView } from '../hooks/useInView.js'
 import './Illustration.css'
 
 /*
- * Hand-painted figures: the bride and groom (the Celebrations side chooser
- * and RSVP) and a trio of folk musicians. Each is a transparent cut-out in
+ * Hand-painted figures used as small accents: the groom (RSVP) and a trio of
+ * folk musicians (Celebrations). Each is a transparent cut-out in
  * /images/illustrations, in two widths, as WebP (AVIF was dropped: some
  * browsers failed to decode its transparency).
  */
 const art = {
-  bride: { widths: [300, 600], ratio: 600 / 655 },
   groom: { widths: [220, 440], ratio: 440 / 1014 },
   musicians: { widths: [480, 960], ratio: 960 / 601 },
 }

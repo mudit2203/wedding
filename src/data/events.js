@@ -114,7 +114,6 @@ export const sides = {
     name: 'Bride’s side',
     hindi: 'वधू पक्ष',
     family: 'Manubha’s family',
-    figure: 'bride',
     dates: '23 – 27 January',
     days: [
       day('day-23', '23 January 2027', '२३ जनवरी २०२७', 'Saturday', [
@@ -177,7 +176,6 @@ export const sides = {
     name: 'Groom’s side',
     hindi: 'वर पक्ष',
     family: 'Himanshu’s family',
-    figure: 'groom',
     dates: '24 – 27 January',
     days: [
       day('day-24', '24 January 2027', '२४ जनवरी २०२७', 'Sunday', [
@@ -239,14 +237,6 @@ export const sides = {
 }
 
 export const sideOrder = ['groom', 'bride']
-
-/*
- * The couple picture for the side chooser, split between the two arches.
- * `split` is where, across the picture's width, the groom's half ends.
- * While it is null, each arch shows its own painting instead.
- */
-export const coupleArt = null
-// e.g. { src: '/images/sides/couple-1200.webp', width: 1200, height: 1200, split: '57%' }
 
 /* The venues one side's guests will visit, in the order they first come up. */
 export const venuesFor = (side) => [

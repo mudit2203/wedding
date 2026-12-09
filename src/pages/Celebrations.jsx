@@ -5,7 +5,7 @@ import PageHeader from '../components/PageHeader.jsx'
 import { Birds, Shutters } from '../components/Scenery.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { dressCodes } from '../data/dressCodes.js'
-import { coupleArt, sideOrder, sides, venuesFor } from '../data/events.js'
+import { sideOrder, sides, venuesFor } from '../data/events.js'
 import './Celebrations.css'
 
 const Pin = () => (
@@ -130,54 +130,52 @@ function Postcard({ event, date }) {
 }
 
 /*
- * With `coupleArt` set, the chooser is one picture of the couple, divided down
- * the middle at `coupleArt.split`: tap the groom for his side, the bride for
- * hers. They stand close (her dupatta crosses behind him), so the picture is
- * kept whole and the side not being pointed at softly fades.
+ * The two arches share one watercolour of the couple walking together (the
+ * gathbandhan): his feet in his arch, hers in hers. It is placed as though it
+ * ran behind both arches; see the matching offsets in Celebrations.css. The
+ * joined hands and the knot, and a few petals, sit over the gap between the
+ * arches on their own layers, so the two sides look tied together.
  */
-function CoupleChooser() {
+const scene = (name, widths) => ({
+  src: `/images/gathbandhan/${name}-${widths[0]}.webp`,
+  srcSet: widths.map((width) => `/images/gathbandhan/${name}-${width}.webp ${width}w`).join(', '),
+})
+
+function Scene({ sizes }) {
   return (
-    <nav className="couple-chooser container" aria-label="Choose a side" style={{ '--split': coupleArt.split }}>
-      <div className="couple-chooser__frame">
-        <img src={coupleArt.src} alt="" width={coupleArt.width} height={coupleArt.height} decoding="async" />
-        {sideOrder.map((key) => (
-          <Link
-            key={key}
-            to={`/celebrations/${key}`}
-            viewTransition
-            className={`couple-chooser__half couple-chooser__half--${key}`}
-            data-side={key}
-            tabIndex={-1}
-            aria-hidden="true"
-          />
-        ))}
-      </div>
-      {sideOrder.map((key) => {
-        const side = sides[key]
-        return (
-          <Link
-            key={key}
-            to={`/celebrations/${key}`}
-            viewTransition
-            className={`side-card__text couple-chooser__label couple-chooser__label--${key}`}
-            data-side={key}
-          >
-            <span className="hindi side-card__hindi">{side.hindi}</span>
-            <span className="side-card__name">{side.name}</span>
-            <span className="eyebrow side-card__meta">
-              <span>{side.family}</span>
-              <span>{side.dates}</span>
-            </span>
-            <span className="side-card__cta">See the celebrations</span>
-          </Link>
-        )
-      })}
-    </nav>
+    <span className="side-card__scene" aria-hidden="true">
+      <img {...scene('scene', [900, 1800])} sizes={sizes} alt="" width="900" height="611" decoding="async" />
+    </span>
   )
 }
 
-/** One side's panel in the chooser: the figure standing in a palace arch. */
-function SideCard({ side, compact = false }) {
+function Knot() {
+  return (
+    <span className="gathbandhan" aria-hidden="true">
+      <img
+        className="gathbandhan__knot"
+        {...scene('knot', [240, 480])}
+        sizes="(min-width: 52rem) 10rem, 25vw"
+        alt=""
+        width="240"
+        height="446"
+        decoding="async"
+      />
+      <img
+        className="gathbandhan__petals"
+        {...scene('petals', [140, 280])}
+        sizes="(min-width: 52rem) 6rem, 15vw"
+        alt=""
+        width="140"
+        height="271"
+        decoding="async"
+      />
+    </span>
+  )
+}
+
+/** One side's panel: its half of the watercolour, standing in a palace arch. */
+function SideCard({ side, compact = false, tied = false }) {
   return (
     <Link
       to={`/celebrations/${side.id}`}
@@ -185,11 +183,8 @@ function SideCard({ side, compact = false }) {
       className={`side-card side-card--${side.id} ${compact ? 'side-card--compact' : ''}`}
     >
       <span className="side-card__arch">
-        <Illustration
-          name={side.figure}
-          className="side-card__figure"
-          sizes={compact ? '5rem' : '(min-width: 52rem) 16rem, 40vw'}
-        />
+        <Scene sizes={compact ? '12rem' : '(min-width: 52rem) 56rem, 110vw'} />
+        {tied && <Knot />}
       </span>
       <span className="side-card__text">
         <span className="hindi side-card__hindi">{side.hindi}</span>
@@ -215,17 +210,11 @@ function Chooser() {
         title="The Celebrations"
         intro="Five days of rituals, music and colour. Choose your side to see your celebrations."
       />
-      {coupleArt ? (
-        <CoupleChooser />
-      ) : (
-        <nav className="side-chooser container" aria-label="Choose a side">
-          {sideOrder.map((key) => (
-            <Reveal key={key}>
-              <SideCard side={sides[key]} />
-            </Reveal>
-          ))}
-        </nav>
-      )}
+      <nav className="side-chooser container" aria-label="Choose a side">
+        {sideOrder.map((key, index) => (
+          <SideCard key={key} side={sides[key]} tied={index === 0} />
+        ))}
+      </nav>
     </>
   )
 }

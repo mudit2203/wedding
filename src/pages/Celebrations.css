@@ -287,23 +287,38 @@
   }
 }
 
-/* Side chooser: the groom and the bride, each in a palace arch. */
+/*
+ * Side chooser: two palace arches with one watercolour running behind both.
+ *
+ * The painting is 2.4 arch-widths wide. The joined hands sit 1.3 arch-widths
+ * from its left edge, so placing it at -30% (plus half the gap) puts the
+ * hands exactly in the middle of the gap, and the bride's arch shows the same
+ * painting one arch-width plus one gap further along. The knot and petals
+ * layers are cut from the painting at the same scale, so they line up with it.
+ * Keep these numbers in step with the assets in /images/gathbandhan.
+ */
 .side-chooser {
+  --gap: clamp(var(--space-4), 4vw, var(--space-7));
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(var(--space-4), 4vw, var(--space-8));
+  gap: var(--gap);
   max-width: 50rem;
   padding-block: var(--space-8) var(--space-9);
 }
 
 .side-card {
   --wash: var(--sage-light);
+  --gap: 0px;
   display: grid;
   justify-items: center;
   gap: var(--space-5);
   color: inherit;
   text-align: center;
   text-decoration: none;
+}
+
+.side-chooser .side-card {
+  --gap: clamp(var(--space-4), 4vw, var(--space-7));
 }
 
 .side-card--bride {
@@ -315,13 +330,9 @@
   width: 100%;
   aspect-ratio: 3 / 4;
   border-radius: 999px 999px var(--radius) var(--radius);
-  background:
-    radial-gradient(ellipse 60% 10% at 50% 94%, rgb(43 46 28 / 0.12), transparent 70%),
-    radial-gradient(ellipse at 50% 100%, var(--paper) 0 40%, var(--wash) 80%);
+  background: radial-gradient(ellipse at 50% 90%, var(--paper) 0 35%, var(--wash) 85%);
   box-shadow: var(--shadow-soft);
-  transition:
-    transform 0.5s var(--ease),
-    box-shadow 0.5s var(--ease);
+  transition: box-shadow 0.5s var(--ease);
 }
 
 /* A thin gold line just inside the arch, like the edge of a jharokha. */
@@ -334,27 +345,122 @@
   pointer-events: none;
 }
 
-.side-card__figure {
+.side-card__scene {
   position: absolute;
-  inset: 13% 8% 5%;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
 }
 
-/* Her lehenga is wide, so it swirls out past the arch to stand as tall as him. */
-.side-card--bride .side-card__figure {
-  inset: 9% -9% 4%;
+.side-card__scene img {
+  position: absolute;
+  bottom: 0;
+  left: calc(-30% + var(--gap) / 2);
+  width: 240%;
+  max-width: none;
+  height: auto;
+  /* The painting is on white paper: multiply lets the arch's wash show through. */
+  mix-blend-mode: multiply;
+  transform-origin: 54% 100%;
+  transition: scale 0.8s var(--ease);
 }
 
-.side-card__figure picture,
-.side-card__figure img {
-  width: 100%;
-  height: 100%;
+.side-card--bride .side-card__scene img {
+  left: calc(-130% - var(--gap) / 2);
+  transform-origin: -46% 100%;
 }
 
-.side-card__figure img {
-  object-fit: contain;
-  object-position: 50% 100%;
-  transition: transform 0.6s var(--ease);
-  transform-origin: 50% 100%;
+/* The knot and petals, over the gap, on top of both arches. */
+.gathbandhan {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.gathbandhan img {
+  position: absolute;
+  height: auto;
+}
+
+.gathbandhan__knot {
+  top: -9.28%;
+  left: calc(80% + var(--gap) / 2);
+  width: 40%;
+  transform-origin: 50% 0;
+}
+
+.gathbandhan__petals {
+  top: 66.79%;
+  left: calc(88.57% + var(--gap) / 2);
+  width: 22.86%;
+}
+
+/* Gentle motion: the arches settle toward each other, the knot sways, petals land. */
+@media (prefers-reduced-motion: no-preference) {
+  .side-chooser .side-card__arch {
+    animation: arch-settle 1.2s var(--ease) both;
+  }
+
+  .side-chooser .side-card--groom .side-card__arch {
+    --from: -10px;
+  }
+
+  .side-chooser .side-card--bride .side-card__arch {
+    --from: 10px;
+  }
+
+  .gathbandhan__knot {
+    animation:
+      knot-in 1s var(--ease) 0.5s both,
+      knot-sway 7s ease-in-out 1.5s infinite;
+  }
+
+  .gathbandhan__petals {
+    animation: petals-land 1.4s var(--ease) 0.9s both;
+  }
+
+  /* The knot travels with the groom's arch while it settles, then holds still. */
+  .side-chooser .side-card--groom .gathbandhan {
+    animation: arch-settle-back 1.2s var(--ease) both;
+  }
+}
+
+@keyframes arch-settle {
+  from {
+    opacity: 0;
+    translate: var(--from) 0;
+  }
+}
+
+@keyframes arch-settle-back {
+  from {
+    translate: 10px 0;
+  }
+}
+
+@keyframes knot-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+@keyframes knot-sway {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  50% {
+    rotate: 1.2deg;
+  }
+}
+
+@keyframes petals-land {
+  from {
+    opacity: 0;
+    translate: 0 -12px;
+  }
 }
 
 .side-card__text {
@@ -393,15 +499,15 @@
   content: ' →';
 }
 
+/* Pointing at a side: its arch glows a little and its half of the painting leans in. */
 .side-card:hover .side-card__arch,
 .side-card:focus-visible .side-card__arch {
-  transform: translateY(-4px);
-  box-shadow: 0 1px 2px rgb(43 46 28 / 0.06), 0 22px 40px -16px rgb(43 46 28 / 0.3);
+  box-shadow: 0 1px 2px rgb(43 46 28 / 0.06), 0 22px 40px -16px rgb(43 46 28 / 0.32);
 }
 
-.side-card:hover .side-card__figure img,
-.side-card:focus-visible .side-card__figure img {
-  transform: scale(1.03);
+.side-card:hover .side-card__scene img,
+.side-card:focus-visible .side-card__scene img {
+  scale: 1.025;
 }
 
 .side-card:focus-visible {
@@ -416,10 +522,6 @@
 @media (max-width: 36rem) {
   .side-card {
     gap: var(--space-3);
-  }
-
-  .side-card--bride .side-card__figure {
-    inset: 10% -5% 4%;
   }
 
   .side-card__name {
@@ -454,7 +556,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .side-card__arch,
-  .side-card__figure img {
+  .side-card__scene img {
     transition: none;
   }
 }
@@ -528,97 +630,4 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gold);
-}
-
-/* The couple picture, divided into the groom's half and the bride's half. */
-.couple-chooser {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-5) var(--space-3);
-  max-width: 38rem;
-  padding-block: var(--space-8) var(--space-9);
-}
-
-.couple-chooser__frame {
-  position: relative;
-  grid-column: 1 / -1;
-  overflow: hidden;
-  border-radius: 999px 999px var(--radius) var(--radius);
-  background: linear-gradient(90deg, var(--sage-light) var(--split), var(--blush) var(--split));
-  box-shadow: var(--shadow-soft);
-}
-
-/* A thin gold line inside the arch, and a hairline where the two sides meet. */
-.couple-chooser__frame::before,
-.couple-chooser__frame::after {
-  content: '';
-  position: absolute;
-  pointer-events: none;
-}
-
-.couple-chooser__frame::before {
-  inset: 8px;
-  z-index: 2;
-  border: 1px solid rgb(184 145 63 / 0.45);
-  border-radius: inherit;
-}
-
-.couple-chooser__frame::after {
-  top: 12%;
-  bottom: 4%;
-  left: var(--split);
-  border-left: 1px dashed rgb(184 145 63 / 0.4);
-}
-
-.couple-chooser__frame img {
-  display: block;
-  width: 100%;
-  height: auto;
-  padding: 8% 4% 2%;
-  mix-blend-mode: multiply;
-}
-
-/* Each half is a link; pointing at one softly veils the other. */
-.couple-chooser__half {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: var(--split);
-  z-index: 1;
-  transition: background 0.4s var(--ease);
-}
-
-.couple-chooser__half--bride {
-  inset: 0 0 0 var(--split);
-  width: auto;
-}
-
-.couple-chooser:has([data-side='groom']:hover) .couple-chooser__half--bride,
-.couple-chooser:has([data-side='groom']:focus-visible) .couple-chooser__half--bride,
-.couple-chooser:has([data-side='bride']:hover) .couple-chooser__half--groom,
-.couple-chooser:has([data-side='bride']:focus-visible) .couple-chooser__half--groom {
-  background: rgb(251 248 236 / 0.6);
-}
-
-.couple-chooser__label {
-  justify-items: center;
-  padding-inline: var(--space-2);
-  color: inherit;
-  text-align: center;
-  text-decoration: none;
-}
-
-.couple-chooser__label:focus-visible {
-  outline: 2px solid var(--crimson);
-  outline-offset: 4px;
-}
-
-@media (max-width: 36rem) {
-  .couple-chooser .side-card__name {
-    font-size: var(--step-1);
-  }
-
-  .couple-chooser .side-card__meta {
-    font-size: 0.6rem;
-    letter-spacing: 0.08em;
-  }
 }
