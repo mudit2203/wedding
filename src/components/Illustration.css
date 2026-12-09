@@ -26,7 +26,7 @@
   width: 100%;
   height: auto;
   /* A soft ground shadow so the white clothes lift off the ivory page. */
-  filter: drop-shadow(0 6px 10px rgb(63 69 22 / 0.14));
+  filter: drop-shadow(var(--illustration-shadow, 0 6px 10px rgb(63 69 22 / 0.14)));
 }
 
 .illustration--flip img {

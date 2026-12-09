@@ -126,53 +126,12 @@
   position: relative;
 }
 
-/* Closing line, with the groom reaching across to the bride on either side. */
-.story__finale {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: end;
-  gap: var(--space-5);
-  max-width: 54rem;
-  margin-top: var(--space-9);
-}
-
 .story__end {
   display: grid;
   justify-items: center;
   gap: var(--space-5);
-  padding-bottom: var(--space-6);
+  margin-top: var(--space-9);
   text-align: center;
-}
-
-.story__figure--groom {
-  justify-self: end;
-  width: 8rem;
-}
-
-.story__figure--bride {
-  justify-self: start;
-  width: 13rem;
-}
-
-@media (max-width: 52rem) {
-  .story__finale {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-4);
-  }
-
-  .story__end {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    padding-bottom: var(--space-4);
-  }
-
-  .story__figure--groom {
-    width: 5.5rem;
-  }
-
-  .story__figure--bride {
-    width: 8.5rem;
-  }
 }
 
 .story__end-line {

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import Illustration from '../components/Illustration.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import Photo from '../components/Photo.jsx'
 import { WordReveal } from '../components/Scenery.jsx'
@@ -63,23 +62,12 @@ export default function Story() {
             <Chapter key={chapter.id} chapter={chapter} index={index} />
           ))}
         </ol>
-        <div className="story__finale container">
-          <Illustration name="groom" from="left" className="story__figure story__figure--groom" sizes="(min-width: 52rem) 8rem, 5.5rem" />
-          <Reveal className="story__end">
-            <p className="script story__end-line">and this is only the beginning</p>
-            <Link to="/couple" viewTransition className="button button--ghost">
-              Meet the bride &amp; groom
-            </Link>
-          </Reveal>
-          <Illustration
-            name="bride"
-            from="right"
-            motion="sway"
-            flip
-            className="story__figure story__figure--bride"
-            sizes="(min-width: 52rem) 13rem, 8.5rem"
-          />
-        </div>
+        <Reveal className="story__end narrow">
+          <p className="script story__end-line">and this is only the beginning</p>
+          <Link to="/couple" viewTransition className="button button--ghost">
+            Meet the bride &amp; groom
+          </Link>
+        </Reveal>
       </section>
     </>
   )
