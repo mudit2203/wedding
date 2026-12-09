@@ -116,8 +116,21 @@
 
 .venue-travel__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: var(--space-5);
+}
+
+/* Four across, or two by two, never three with one left over. */
+@media (max-width: 64rem) {
+  .venue-travel__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 36rem) {
+  .venue-travel__grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .venue-card {
@@ -140,8 +153,9 @@
 
 .venue-weather {
   display: flex;
-  gap: var(--space-5);
-  font-size: var(--step-3);
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  font-size: var(--step-2);
   line-height: 1;
   color: var(--gold-soft);
 }

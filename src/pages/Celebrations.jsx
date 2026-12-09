@@ -52,14 +52,14 @@ function Venues({ side }) {
       </h2>
       <ul className="side-venues__list">
         {venuesFor(side).map((venue) => (
-          <li key={venue.id} className="venue-card">
-            <span className="venue-card__pin" aria-hidden="true">
+          <li key={venue.id} className="venue-stop">
+            <span className="venue-stop__pin" aria-hidden="true">
               <Pin />
             </span>
             <div>
-              <p className="venue-card__name">{venue.name}</p>
-              <p className="venue-card__area">{venue.area}</p>
-              <p className="venue-card__when">{dayList(side, venue)}</p>
+              <p className="venue-stop__name">{venue.name}</p>
+              <p className="venue-stop__area">{venue.area}</p>
+              <p className="venue-stop__when">{dayList(side, venue)}</p>
             </div>
             <DirectionsButton venue={venue} />
           </li>

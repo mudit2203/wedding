@@ -478,7 +478,7 @@
   list-style: none;
 }
 
-.venue-card {
+.venue-stop {
   display: grid;
   grid-template-columns: auto 1fr;
   align-content: start;
@@ -490,12 +490,12 @@
   box-shadow: var(--shadow-soft);
 }
 
-.venue-card .directions {
+.venue-stop .directions {
   grid-column: 2;
   margin-top: var(--space-2);
 }
 
-.venue-card__pin {
+.venue-stop__pin {
   display: grid;
   place-items: center;
   width: 2.5rem;
@@ -505,23 +505,23 @@
   color: var(--crimson);
 }
 
-.venue-card__pin svg {
+.venue-stop__pin svg {
   width: 1.2rem;
   height: 1.2rem;
 }
 
-.venue-card__name {
+.venue-stop__name {
   font-size: var(--step-1);
   font-weight: 600;
   line-height: 1.2;
   color: var(--olive-deep);
 }
 
-.venue-card__area {
+.venue-stop__area {
   color: var(--text-soft);
 }
 
-.venue-card__when {
+.venue-stop__when {
   margin-top: var(--space-1);
   font-family: var(--font-sans);
   font-size: 0.7rem;
