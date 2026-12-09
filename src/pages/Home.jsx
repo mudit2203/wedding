@@ -22,7 +22,7 @@ const explore = [
     to: '/celebrations',
     hindi: 'उत्सव',
     title: 'Celebrations',
-    text: 'Four days of rituals, music and colour.',
+    text: 'Five days of rituals, music and colour, for both families.',
     image: '/images/venue/palace-evening-640.webp',
   },
   {

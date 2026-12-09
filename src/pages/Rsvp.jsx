@@ -4,7 +4,7 @@ import Contacts from '../components/Contacts.jsx'
 import Countdown from '../components/Countdown.jsx'
 import Illustration from '../components/Illustration.jsx'
 import PageHeader from '../components/PageHeader.jsx'
-import { days } from '../data/events.js'
+import { allEvents } from '../data/events.js'
 import { wedding } from '../data/wedding.js'
 import './Rsvp.css'
 
@@ -15,9 +15,12 @@ import './Rsvp.css'
  */
 const ENDPOINT = import.meta.env.VITE_RSVP_ENDPOINT
 
-const events = days.flatMap((day) =>
-  day.events.map((event) => ({ id: event.id, label: event.name, date: day.date.replace(' 2027', '') })),
-)
+// Events held by one family carry its name, so the two Mehendis can be told apart.
+const events = allEvents.map((event) => ({
+  id: event.id,
+  label: event.side.endsWith('family') ? `${event.name} (${event.side})` : event.name,
+  date: event.date.replace(' 2027', ''),
+}))
 
 async function sendRsvp(data) {
   if (!ENDPOINT) {

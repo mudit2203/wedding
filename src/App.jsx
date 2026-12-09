@@ -72,6 +72,7 @@ export default function App() {
           <Route path="story" element={<Story />} />
           <Route path="couple" element={<Couple />} />
           <Route path="celebrations" element={<Celebrations />} />
+          <Route path="celebrations/:side" element={<Celebrations />} />
           <Route path="dress-code" element={<DressCode />} />
           <Route path="venue" element={<Venue />} />
           <Route path="contact" element={<Contact />} />

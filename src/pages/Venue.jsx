@@ -83,8 +83,8 @@ export default function Venue() {
             <h2>{venue.name}</h2>
             <p className="venue-where__address">{venue.address}</p>
             <p className="lead">
-              A white palace with terraces, lawns and an open-air amphitheatre, on the edge of Jaipur. The Mayara,
-              Sangeet, Haldi and the wedding itself all take place here.
+              A white palace with terraces, lawns and an open-air amphitheatre, on the edge of Jaipur. The Chak Bhat,
+              Tilak, Sangeet, Haldi and the wedding itself all take place here.
             </p>
             <div className="venue-where__actions">
               <a className="button" href={venue.directionsUrl} target="_blank" rel="noreferrer">

@@ -250,3 +250,175 @@
     min-height: 9rem;
   }
 }
+
+/* Side chooser: the groom and the bride, each in a palace arch. */
+.side-chooser {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(var(--space-4), 4vw, var(--space-8));
+  max-width: 50rem;
+  padding-block: var(--space-8) var(--space-9);
+}
+
+.side-card {
+  --wash: var(--sage-light);
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+.side-card--bride {
+  --wash: var(--blush);
+}
+
+.side-card__arch {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 999px 999px var(--radius) var(--radius);
+  background:
+    radial-gradient(ellipse 60% 10% at 50% 94%, rgb(43 46 28 / 0.12), transparent 70%),
+    radial-gradient(ellipse at 50% 100%, var(--paper) 0 40%, var(--wash) 80%);
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 0.5s var(--ease),
+    box-shadow 0.5s var(--ease);
+}
+
+/* A thin gold line just inside the arch, like the edge of a jharokha. */
+.side-card__arch::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgb(184 145 63 / 0.45);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.side-card__figure {
+  position: absolute;
+  inset: 13% 8% 5%;
+}
+
+/* Her lehenga is wide, so it swirls out past the arch to stand as tall as him. */
+.side-card--bride .side-card__figure {
+  inset: 9% -9% 4%;
+}
+
+.side-card__figure picture,
+.side-card__figure img {
+  width: 100%;
+  height: 100%;
+}
+
+.side-card__figure img {
+  object-fit: contain;
+  object-position: 50% 100%;
+  transition: transform 0.6s var(--ease);
+  transform-origin: 50% 100%;
+}
+
+.side-card__text {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.side-card__hindi {
+  color: var(--gold);
+}
+
+.side-card__name {
+  font-family: var(--font-serif);
+  font-size: var(--step-2);
+  line-height: 1.1;
+  color: var(--olive-deep);
+}
+
+.side-card__meta {
+  display: grid;
+  font-size: 0.66rem;
+  color: var(--sage-mid);
+}
+
+.side-card__cta {
+  justify-self: center;
+  margin-top: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--crimson);
+  border-bottom: 1px solid currentColor;
+}
+
+.side-card__cta::after {
+  content: ' →';
+}
+
+.side-card:hover .side-card__arch,
+.side-card:focus-visible .side-card__arch {
+  transform: translateY(-4px);
+  box-shadow: 0 1px 2px rgb(43 46 28 / 0.06), 0 22px 40px -16px rgb(43 46 28 / 0.3);
+}
+
+.side-card:hover .side-card__figure img,
+.side-card:focus-visible .side-card__figure img {
+  transform: scale(1.03);
+}
+
+.side-card:focus-visible {
+  outline: none;
+}
+
+.side-card:focus-visible .side-card__arch {
+  outline: 2px solid var(--crimson);
+  outline-offset: 4px;
+}
+
+@media (max-width: 36rem) {
+  .side-card {
+    gap: var(--space-3);
+  }
+
+  .side-card--bride .side-card__figure {
+    inset: 10% -5% 4%;
+  }
+
+  .side-card__name {
+    font-size: var(--step-1);
+  }
+
+  .side-card__meta {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* After a side's events: a small link across to the other side. */
+.side-switch {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+.side-card--compact {
+  grid-template-columns: 5rem auto;
+  align-items: center;
+  gap: var(--space-5);
+  text-align: left;
+}
+
+.side-card--compact .side-card__cta {
+  justify-self: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-card__arch,
+  .side-card__figure img {
+    transition: none;
+  }
+}

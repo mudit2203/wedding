@@ -7,11 +7,11 @@ export const wedding = {
   groom: 'Himanshu',
   hashtag: '#ManuWedsHimanshu', // Placeholder
   city: 'Jaipur',
-  // The countdown runs to the Baraat Aagman, 5 PM India time.
-  countdownTo: '2027-01-27T17:00:00+05:30',
+  // The countdown runs to the Baraat, 5:30 PM India time.
+  countdownTo: '2027-01-27T17:30:00+05:30',
   dateLabel: 'Wednesday, 27 January 2027',
   dateShort: '27 · 01 · 2027',
-  celebrationDates: '24 – 27 January 2027',
+  celebrationDates: '23 – 27 January 2027',
   rsvpBy: '15 January 2027',
   rsvpMaxGuests: 10,
 

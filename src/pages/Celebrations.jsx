@@ -1,11 +1,11 @@
-import { Link } from 'react-router-dom'
+import { Link, Navigate, useParams } from 'react-router-dom'
 import Illustration from '../components/Illustration.jsx'
 import Monogram from '../components/Monogram.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import { Birds, Shutters } from '../components/Scenery.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { dressCodes } from '../data/dressCodes.js'
-import { days } from '../data/events.js'
+import { sideOrder, sides } from '../data/events.js'
 import './Celebrations.css'
 
 function Postcard({ event, date }) {
@@ -72,17 +72,69 @@ function Postcard({ event, date }) {
   )
 }
 
-export default function Celebrations() {
+/** One side's panel in the chooser: the figure standing in a palace arch. */
+function SideCard({ side, compact = false }) {
+  return (
+    <Link
+      to={`/celebrations/${side.id}`}
+      viewTransition
+      className={`side-card side-card--${side.id} ${compact ? 'side-card--compact' : ''}`}
+    >
+      <span className="side-card__arch">
+        <Illustration
+          name={side.figure}
+          className="side-card__figure"
+          sizes={compact ? '5rem' : '(min-width: 52rem) 16rem, 40vw'}
+        />
+      </span>
+      <span className="side-card__text">
+        <span className="hindi side-card__hindi">{side.hindi}</span>
+        <span className="side-card__name">{side.name}</span>
+        {!compact && (
+          <span className="eyebrow side-card__meta">
+            <span>{side.family}</span>
+            <span>{side.dates}</span>
+          </span>
+        )}
+        <span className="side-card__cta">{compact ? 'Switch side' : 'See the celebrations'}</span>
+      </span>
+    </Link>
+  )
+}
+
+function Chooser() {
   return (
     <>
       <PageHeader
         art="matka"
         hindi="उत्सव"
         title="The Celebrations"
-        intro="Four days of rituals, music and colour, from the first mehendi to the seven pheras."
-      >
+        intro="Five days of rituals, music and colour. Choose your side to see your celebrations."
+      />
+      <nav className="side-chooser container" aria-label="Choose a side">
+        {sideOrder.map((key) => (
+          <Reveal key={key}>
+            <SideCard side={sides[key]} />
+          </Reveal>
+        ))}
+      </nav>
+    </>
+  )
+}
+
+export default function Celebrations() {
+  const { side: sideId } = useParams()
+  if (!sideId) return <Chooser />
+
+  const side = sides[sideId]
+  if (!side) return <Navigate to="/celebrations" replace />
+  const other = sides[sideOrder.find((key) => key !== sideId)]
+
+  return (
+    <>
+      <PageHeader art="matka" hindi={side.hindi} title={side.name} intro={`${side.family}, ${side.dates} 2027.`}>
         <nav className="day-links" aria-label="Days">
-          {days.map((day, index) => (
+          {side.days.map((day, index) => (
             <a key={day.id} href={`#${day.id}`} className="day-links__item">
               <span className="eyebrow">Day {index + 1}</span>
               <span>{day.date.replace(' 2027', '')}</span>
@@ -92,7 +144,7 @@ export default function Celebrations() {
       </PageHeader>
 
       <div className="celebrations container">
-        {days.map((day, index) => (
+        {side.days.map((day, index) => (
           <section key={day.id} id={day.id} className="day" aria-labelledby={`${day.id}-title`}>
             <Reveal as="header" className="day__header">
               <p className="day__number">0{index + 1}</p>
@@ -113,6 +165,11 @@ export default function Celebrations() {
             </div>
           </section>
         ))}
+
+        <aside className="side-switch">
+          <p className="eyebrow">Also celebrating</p>
+          <SideCard side={other} compact />
+        </aside>
       </div>
     </>
   )
