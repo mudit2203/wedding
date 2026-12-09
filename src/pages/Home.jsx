@@ -26,9 +26,9 @@ const explore = [
     image: '/images/venue/palace-evening-640.webp',
   },
   {
-    to: '/dress-code',
+    to: '/wardrobe-guide',
     hindi: 'पहनावा',
-    title: 'Dress Code',
+    title: 'Wardrobe Guide',
     text: 'What to wear to each event.',
     image: '/images/guide/rack-mayara.webp',
     contain: true,

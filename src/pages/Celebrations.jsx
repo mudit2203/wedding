@@ -115,13 +115,13 @@ function Postcard({ event, date }) {
         <DirectionsButton venue={event.venue} />
 
         {dressCode && (
-          <Link to={`/dress-code#${event.dressCode}`} viewTransition className="postcard__dress">
+          <Link to={`/wardrobe-guide#${event.dressCode}`} viewTransition className="postcard__dress">
             <span className="postcard__swatches" aria-hidden="true">
               {dressCode.colours.slice(0, 4).map((colour) => (
                 <i key={colour.name} style={{ background: colour.hex }} />
               ))}
             </span>
-            Dress code · {dressCode.theme}
+            Wardrobe guide · {dressCode.theme}
           </Link>
         )}
       </div>
