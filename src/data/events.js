@@ -6,6 +6,10 @@
  * `sky` sets the colour of the painted sky behind each event card to match its
  * time of day. `dressCode` links to an entry in dressCodes.js. `venue` is one
  * of `venues` below.
+ *
+ * `art` (optional) puts a picture on the event card in place of the painted
+ * sky: add public/images/celebrations/<art>-640.webp and -1280.webp, then set
+ * `art: { src: '<art>', alt: 'what it shows' }` on the event.
  */
 import { wedding } from './wedding.js'
 
@@ -52,6 +56,7 @@ const sangeet = {
   ...palace,
   about: 'Both families take the stage. Expect rehearsed dances, unrehearsed dances and a late night.',
   dressCode: 'sangeet',
+  art: { src: 'sangeet', alt: 'Watercolour of the families dancing to dhol under marigold garlands' },
   sky: ['#1f2a4a', '#3a3556'],
   night: true,
 }
@@ -137,6 +142,7 @@ export const sides = {
           time: '10:00 AM',
           ...brideHome,
           dressCode: 'mehendi',
+          art: { src: 'bride-mehendi', alt: 'Illustration of the bride and her friends putting on mehendi on a terrace' },
           about: 'Henna for the bride and every hand that wants it, with folk songs, chai and a lot of laughter.',
           sky: ['#f4e3c9', '#e9c9a0'],
         },

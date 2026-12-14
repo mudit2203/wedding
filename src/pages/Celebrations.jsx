@@ -77,13 +77,26 @@ function Postcard({ event, date }) {
       className={`postcard ${event.night ? 'postcard--night' : ''}`}
       style={{ '--sky-top': event.sky[0], '--sky-bottom': event.sky[1] }}
     >
-      <div className="postcard__scene" aria-hidden="true">
-        <span className="postcard__sun" />
-        <span className="postcard__skyline" />
-        <span className="postcard__hindi hindi">{event.hindi}</span>
-        {!event.night && <Birds />}
-        <Shutters />
-      </div>
+      {event.art ? (
+        <div className="postcard__scene postcard__scene--art">
+          <img
+            src={`/images/celebrations/${event.art.src}-640.webp`}
+            srcSet={`/images/celebrations/${event.art.src}-640.webp 640w, /images/celebrations/${event.art.src}-1280.webp 1280w`}
+            sizes="(max-width: 36rem) 100vw, 38vw"
+            alt={event.art.alt}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      ) : (
+        <div className="postcard__scene" aria-hidden="true">
+          <span className="postcard__sun" />
+          <span className="postcard__skyline" />
+          <span className="postcard__hindi hindi">{event.hindi}</span>
+          {!event.night && <Birds />}
+          <Shutters />
+        </div>
+      )}
 
       <div className="postcard__body">
         <div className="postcard__stamp" aria-hidden="true">
