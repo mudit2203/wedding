@@ -27,7 +27,7 @@ export const profiles = [
     initial: 'H',
     intro:
       'An entrepreneur who plans everything, from business to birthdays. Runs on chai, and is always first on the dance floor.',
-    photos: ['garden', 'festiveLights', 'traditional'],
+    photos: ['himanshuBoat', 'himanshuDhoti', 'himanshuSunset'],
     facts: [
       { label: 'Profession', value: 'Entrepreneur' },
       { label: 'Can’t live without', value: 'Chai' },

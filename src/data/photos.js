@@ -73,6 +73,24 @@ export const photos = {
     ratio: '1 / 1',
     focus: '45% 35%',
   },
+  himanshuBoat: {
+    file: 'himanshu-boat',
+    alt: 'Himanshu in sunglasses at the wheel of a speedboat, mountains behind',
+    ratio: '3 / 4',
+    focus: '60% 35%',
+  },
+  himanshuDhoti: {
+    file: 'himanshu-dhoti',
+    alt: 'Himanshu in a cream dhoti and kurta, arms folded, under a thatched roof',
+    ratio: '1 / 1',
+    focus: '50% 30%',
+  },
+  himanshuSunset: {
+    file: 'himanshu-sunset',
+    alt: 'Himanshu in a black tee beside a lake at sunset',
+    ratio: '1 / 1',
+    focus: '70% 30%',
+  },
 }
 
 export function photoSources(id) {
