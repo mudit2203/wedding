@@ -228,6 +228,7 @@ export const sides = {
           dressCode: 'mayara',
           about:
             'The potter’s wheel is worshipped, and the maternal uncles arrive with the bhat: gifts and blessings that honour a mother and her brothers.',
+          art: { src: 'chak-bhat-groom', alt: 'Illustration of the couple under a floral arch with lanterns, welcoming family', focus: 'center 88%' },
           sky: ['#fbe9c8', '#f1c27d'],
         },
         tilak,
