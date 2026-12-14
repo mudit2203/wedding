@@ -15,7 +15,7 @@
  */
 import { wedding } from './wedding.js'
 
-/* Every venue once. `directions` is a Google Maps link, or null for now. */
+/* Every venue once. `directions` is a Google Maps link. */
 export const venues = {
   palace: {
     id: 'palace',
@@ -38,8 +38,8 @@ export const venues = {
   groomHome: {
     id: 'groom-home',
     name: 'The groom’s residence',
-    area: 'Address to be shared',
-    directions: null,
+    area: 'C49 Ram Nagar, Shastri Nagar, Jaipur',
+    directions: 'https://maps.app.goo.gl/usJAsq42vfr4rf5v9',
   },
 }
 
