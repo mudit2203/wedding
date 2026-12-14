@@ -258,11 +258,6 @@ export const sides = {
 
 export const sideOrder = ['groom', 'bride']
 
-/* The venues one side's guests will visit, in the order they first come up. */
-export const venuesFor = (side) => [
-  ...new Map(side.days.flatMap((day) => day.events.map((event) => [event.venue.id, event.venue]))).values(),
-]
-
 /*
  * Every event once, in date order, for the RSVP form. Shared events appear on
  * both sides under the same id, so they are only listed once.
