@@ -61,6 +61,15 @@
   box-shadow: var(--shadow-soft);
 }
 
+/* A landscape picture gets the whole row and half the card. */
+.day__events--stacked {
+  grid-template-columns: 1fr;
+}
+
+.postcard--wide {
+  grid-template-columns: 55% 1fr;
+}
+
 .postcard__scene {
   position: relative;
   overflow: hidden;
@@ -301,6 +310,10 @@
 
   .postcard__scene--art img {
     object-position: center 45%;
+  }
+
+  .postcard--wide .postcard__scene--art {
+    aspect-ratio: 3 / 2;
   }
 }
 

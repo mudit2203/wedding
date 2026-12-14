@@ -10,7 +10,8 @@
  * `art` (optional) puts a picture on the event card in place of the painted
  * sky: add public/images/celebrations/<art>-640.webp and -1280.webp, then set
  * `art: { src: '<art>', alt: 'what it shows' }` on the event. Add
- * `focus: 'center 80%'` to keep a low-placed subject in view when cropped.
+ * `focus: 'center 80%'` to keep a low-placed subject in view when cropped, and
+ * `wide: true` for a landscape picture: the card then takes the full row.
  */
 import { wedding } from './wedding.js'
 
@@ -105,6 +106,7 @@ const baraat = {
   ...palace,
   time: '5:30 PM',
   dressCode: 'wedding',
+  art: { src: 'baraat', alt: 'Paper-cut illustration of the groom on a white horse with his dancing baraat', wide: true },
   sky: ['#f6c79a', '#d9828f'],
 }
 

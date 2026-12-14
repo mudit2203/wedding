@@ -74,7 +74,7 @@ function Postcard({ event, date }) {
   return (
     <article
       id={event.id}
-      className={`postcard ${event.night ? 'postcard--night' : ''}`}
+      className={`postcard ${event.night ? 'postcard--night' : ''} ${event.art?.wide ? 'postcard--wide' : ''}`}
       style={{ '--sky-top': event.sky[0], '--sky-bottom': event.sky[1] }}
     >
       {event.art ? (
@@ -277,7 +277,8 @@ export default function Celebrations() {
               </div>
               {day.art && <Illustration name={day.art} motion="bob" className="day__art" sizes="(min-width: 52rem) 11rem, 7rem" />}
             </Reveal>
-            <div className="day__events">
+            {/* A landscape picture takes a whole row, so its day stacks every card. */}
+            <div className={`day__events ${day.events.some((event) => event.art?.wide) ? 'day__events--stacked' : ''}`}>
               {day.events.map((event) => (
                 <Reveal key={event.id}>
                   <Postcard event={event} date={day.date} />
