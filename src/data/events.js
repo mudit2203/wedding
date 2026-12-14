@@ -259,19 +259,3 @@ export const sides = {
 }
 
 export const sideOrder = ['groom', 'bride']
-
-/*
- * Every event once, in date order, for the RSVP form. Shared events appear on
- * both sides under the same id, so they are only listed once.
- */
-export const allEvents = (() => {
-  const seen = new Map()
-  for (const key of sideOrder) {
-    for (const { date, events } of sides[key].days) {
-      for (const event of events) {
-        if (!seen.has(event.id)) seen.set(event.id, { ...event, date })
-      }
-    }
-  }
-  return [...seen.values()].sort((a, b) => parseInt(a.date) - parseInt(b.date))
-})()

@@ -26,7 +26,8 @@
 .rsvp__card {
   position: relative;
   padding: var(--space-7);
-  overflow: hidden;
+  /* clip, not hidden: a focused radio must never scroll the card sideways. */
+  overflow: clip;
   border: 1px solid var(--line);
   background: var(--paper);
   box-shadow: var(--shadow-soft);
@@ -38,8 +39,6 @@
 }
 
 .rsvp-form__more {
-  display: grid;
-  gap: var(--space-5);
   animation: field-in 0.45s var(--ease) both;
 }
 
@@ -111,9 +110,13 @@
   gap: var(--space-3);
 }
 
-.choice input,
-.check input {
+.choice {
+  position: relative;
+}
+
+.choice input {
   position: absolute;
+  inset: 0;
   opacity: 0;
 }
 
@@ -143,46 +146,9 @@
   color: var(--ivory);
 }
 
-.choice input:focus-visible + span,
-.check input:focus-visible + span {
+.choice input:focus-visible + span {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
-}
-
-.checks {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
-  gap: var(--space-2) var(--space-4);
-}
-
-.check span {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
-  color: var(--olive-deep);
-  cursor: pointer;
-}
-
-.check span::before {
-  content: '';
-  flex: none;
-  width: 0.85rem;
-  height: 0.85rem;
-  border: 1px solid var(--sage-mid);
-  border-radius: 2px;
-  translate: 0 1px;
-  transition: background 0.2s var(--ease);
-}
-
-.check input:checked + span::before {
-  border-color: var(--olive);
-  background: var(--olive) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23fbf8ec' stroke-width='1.6'/%3E%3C/svg%3E") center / 80% no-repeat;
-}
-
-.check small {
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  color: var(--sage-mid);
 }
 
 .rsvp-form__error {
