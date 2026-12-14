@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 
 // Decorations that loop forever. While one is off screen its animations are
 // paused, so the browser only animates what the guest can actually see.
-const LOOPING = '.hero, .garland, .birds, .rickshaw-road, .diya'
+const LOOPING = '.hero, .garland, .birds, .rickshaw-road, .diya, .illustration'
 
 export function usePauseOffscreen() {
   useEffect(() => {
