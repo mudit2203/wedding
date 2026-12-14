@@ -8,7 +8,8 @@
  * of `venues` below.
  *
  * `art` (optional) puts a picture on the event card in place of the painted
- * sky: add public/images/celebrations/<art>-640.webp and -1280.webp, then set
+ * sky: add public/images/celebrations/<art>-640.webp, -1080.webp and -1280.webp
+ * (1080 is the size most phones get), run `python3 scripts/placeholders.py`, then set
  * `art: { src: '<art>', alt: 'what it shows' }` on the event. Add
  * `focus: 'center 80%'` to keep a low-placed subject in view when cropped, and
  * `wide: true` for a landscape picture: the card then takes the full row.

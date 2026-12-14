@@ -33,10 +33,31 @@ export const pages = {
   NotFound: lazy(() => import('./pages/NotFound.jsx')),
 }
 
-/** Starts loading the page a link points to, e.g. '/celebrations/groom'. */
-export function prefetchFor(pathname) {
+const preloaded = new Set()
+
+/** Asks the browser for a picture now, picking the right size as an <img> would. */
+function preloadImage({ srcSet, sizes }) {
+  if (preloaded.has(srcSet)) return
+  preloaded.add(srcSet)
+  const link = document.createElement('link')
+  link.rel = 'preload'
+  link.as = 'image'
+  link.imageSrcset = srcSet
+  link.imageSizes = sizes
+  document.head.append(link)
+}
+
+/**
+ * Starts loading the page a link points to, e.g. '/celebrations/groom'. When
+ * the guest is reaching for that link (`withPictures`), the first pictures the
+ * page shows (its `lead` export) start loading too.
+ */
+export function prefetchFor(pathname, withPictures = false) {
   const path = '/' + (pathname.split('/')[1] ?? '')
-  if (loaders[path]) load(path).catch(() => loading.delete(path))
+  if (!loaders[path]) return
+  load(path)
+    .then((page) => withPictures && page.lead?.forEach(preloadImage))
+    .catch(() => loading.delete(path))
 }
 
 /**

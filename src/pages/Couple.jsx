@@ -4,9 +4,16 @@ import Photo from '../components/Photo.jsx'
 import { Shutters } from '../components/Scenery.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { numbers, profiles, quiz } from '../data/couple.js'
+import { photoSources } from '../data/photos.js'
 import './Couple.css'
 
-function Profile({ profile, flip }) {
+const MAIN_SIZES = '(min-width: 52rem) 22rem, 70vw'
+
+// The first picture a guest sees here, loaded early when they reach for a link to this page (see src/routes.js).
+// eslint-disable-next-line react/only-export-components
+export const lead = [{ srcSet: photoSources(profiles[0].photos[0]).srcSet, sizes: MAIN_SIZES }]
+
+function Profile({ profile, flip, first }) {
   const [main, ...more] = profile.photos
   return (
     <article className={`profile ${flip ? 'profile--flip' : ''}`}>
@@ -15,13 +22,13 @@ function Profile({ profile, flip }) {
           {profile.initial}
         </span>
         <Reveal className="profile__main">
-          <Photo id={main} shape="arch" ratio="3 / 4" sizes="(min-width: 52rem) 22rem, 70vw">
+          <Photo id={main} shape="arch" ratio="3 / 4" sizes={MAIN_SIZES} priority={first}>
             <Shutters />
           </Photo>
         </Reveal>
         {more.map((id, index) => (
           <Reveal key={id} className={`profile__small profile__small--${index + 1}`} delay={200 + index * 150}>
-            <Photo id={id} shape="polaroid" ratio="1 / 1" sizes="10rem" />
+            <Photo id={id} shape="polaroid" ratio="1 / 1" sizes="10rem" eager={first} />
           </Reveal>
         ))}
       </div>
@@ -73,7 +80,7 @@ export default function Couple() {
       <section className="section couple">
         <div className="container couple__profiles">
           {profiles.map((profile, index) => (
-            <Profile key={profile.id} profile={profile} flip={index % 2 === 1} />
+            <Profile key={profile.id} profile={profile} flip={index % 2 === 1} first={index === 0} />
           ))}
         </div>
       </section>

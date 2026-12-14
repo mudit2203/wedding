@@ -1,9 +1,12 @@
+import previews from './placeholders/photos.js'
+
 /*
  * The couple's photos. Each is served as WebP at 480px and 960px wide from
  * /public/images/photos/<id>-<width>.webp. `focus` is the CSS object-position
  * that keeps faces in frame when a photo is cropped.
  *
- * To add a photo: export it at both widths with the same id, then add an entry.
+ * To add a photo: export it at both widths with the same id, add an entry, then
+ * run `python3 scripts/placeholders.py` for its blurred loading preview.
  */
 export const photos = {
   roka: {
@@ -99,6 +102,7 @@ export function photoSources(id) {
   const file = photo.file ?? id
   return {
     ...photo,
+    preview: previews[file],
     src: `/images/photos/${file}-960.webp`,
     srcSet: `/images/photos/${file}-480.webp 480w, /images/photos/${file}-960.webp 960w`,
   }
