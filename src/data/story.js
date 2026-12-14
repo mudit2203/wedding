@@ -46,5 +46,5 @@ export const chapters = [
   },
 ]
 
-// Photos that shuffle in the stack under the page title.
-export const storyStack = ['bougainvilleaBench', 'garden', 'pampas', 'seaClose', 'traditional']
+// The cover photo under the page title.
+export const storyCover = 'bougainvilleaBench'

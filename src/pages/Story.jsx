@@ -1,34 +1,11 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHeader from '../components/PageHeader.jsx'
 import Photo from '../components/Photo.jsx'
 import { WordReveal } from '../components/Scenery.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { useInView } from '../hooks/useInView.js'
-import { chapters, storyStack } from '../data/story.js'
+import { chapters, storyCover } from '../data/story.js'
 import './Story.css'
-
-/** A pile of polaroids that shuffles one card to the back every few seconds. */
-function PolaroidStack() {
-  const [order, setOrder] = useState(storyStack)
-  const [ref, inView] = useInView({ once: false })
-
-  useEffect(() => {
-    if (!inView) return
-    const id = setInterval(() => setOrder(([first, ...rest]) => [...rest, first]), 2800)
-    return () => clearInterval(id)
-  }, [inView])
-
-  return (
-    <div ref={ref} className="stack" aria-hidden="true">
-      {order.map((id, index) => (
-        <div key={id} className="stack__card" style={{ '--i': index, zIndex: order.length - index }}>
-          <Photo id={id} shape="polaroid" ratio="4 / 5" sizes="16rem" />
-        </div>
-      ))}
-    </div>
-  )
-}
 
 function Chapter({ chapter, index }) {
   const [ref, inView] = useInView({ threshold: 0.3 })
@@ -53,7 +30,9 @@ export default function Story() {
   return (
     <>
       <PageHeader art="rajnigandha" hindi="हमारी कहानी" title="Our Story" intro="The same school, years apart, and one Diwali that changed everything.">
-        <PolaroidStack />
+        <Reveal className="story-cover">
+          <Photo id={storyCover} shape="arch" ratio="2 / 3" sizes="(min-width: 52rem) 22rem, 78vw" priority />
+        </Reveal>
       </PageHeader>
 
       <section className="section">

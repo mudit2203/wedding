@@ -13,9 +13,9 @@ export const photos = {
   },
   bougainvilleaBench: {
     file: 'bougainvillea-bench',
-    alt: 'Manubha offering Himanshu a flower on a bench under bougainvillea',
+    alt: 'Manubha offering Himanshu a flower on a bench below a stone arch covered in bougainvillea',
     ratio: '9 / 16',
-    focus: '50% 70%',
+    focus: '50% 100%',
   },
   garden: {
     alt: 'Himanshu and Manubha smiling in a garden',
@@ -54,6 +54,24 @@ export const photos = {
     alt: 'Himanshu and Manubha in cream and gold traditional clothes',
     ratio: '9 / 16',
     focus: '50% 35%',
+  },
+  manubhaBlue: {
+    file: 'manubha-blue',
+    alt: 'Manubha smiling in a blue halter top among bamboo',
+    ratio: '3 / 4',
+    focus: '50% 30%',
+  },
+  manubhaLights: {
+    file: 'manubha-lights',
+    alt: 'Manubha in sunglasses on steps below a tall Christmas tree strung with lights',
+    ratio: '1 / 1',
+    focus: '50% 45%',
+  },
+  manubhaStreet: {
+    file: 'manubha-street',
+    alt: 'Manubha in a pink cap and floral kimono on a tree-lined street',
+    ratio: '1 / 1',
+    focus: '45% 35%',
   },
 }
 
