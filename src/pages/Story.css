@@ -1,7 +1,20 @@
-/* Cover photo */
-.story-cover {
-  width: min(22rem, 78vw);
+/* Polaroid stack */
+.stack {
+  position: relative;
+  width: min(15rem, 62vw);
+  aspect-ratio: 4 / 5.4;
   margin: var(--space-6) auto 0;
+}
+
+.stack__card {
+  position: absolute;
+  inset: 0;
+  transform: rotate(calc((var(--i) - 1.5) * 4deg)) translateY(calc(var(--i) * 3px));
+  transition: transform 0.9s var(--ease);
+}
+
+.stack__card:first-child {
+  transform: rotate(-2deg);
 }
 
 /* Timeline */

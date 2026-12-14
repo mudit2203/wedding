@@ -16,7 +16,8 @@ const explore = [
     hindi: 'हमारी कहानी',
     title: 'Our Story',
     text: 'From the same school corridors to forever.',
-    image: '/images/photos/roka-480.webp',
+    image: '/images/photos/bougainvillea-bench-480.webp',
+    focus: '50% 92%',
   },
   {
     to: '/celebrations',
@@ -153,7 +154,7 @@ function Explore() {
             <Reveal as="li" key={item.to} delay={index * 100}>
               <Link to={item.to} viewTransition className="explore__card">
                 <div className="explore__image">
-                  <img src={item.image} alt="" loading="lazy" />
+                  <img src={item.image} alt="" loading="lazy" style={{ objectPosition: item.focus }} />
                 </div>
                 <p className="hindi explore__hindi">{item.hindi}</p>
                 <h3>{item.title}</h3>
