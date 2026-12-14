@@ -116,21 +116,45 @@
 
 .venue-travel__grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--space-5);
 }
 
-/* Four across, or two by two, never three with one left over. */
-@media (max-width: 64rem) {
-  .venue-travel__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 36rem) {
+/* Three across, or stacked, never two with one left over. */
+@media (max-width: 52rem) {
   .venue-travel__grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Good to know: weather and small comforts, two by two. */
+.venue-good {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-7);
+}
+
+@media (max-width: 36rem) {
+  .venue-good {
+    grid-template-columns: 1fr;
+  }
+}
+
+.venue-good .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.comfort-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .venue-card {

@@ -3,9 +3,35 @@ import { Link } from 'react-router-dom'
 import PageHeader from '../components/PageHeader.jsx'
 import { Rickshaw } from '../components/Scenery.jsx'
 import Reveal from '../components/Reveal.jsx'
-import { explore, faqs, gettingThere, venuePhotos, weather } from '../data/travel.js'
+import { comforts, explore, faqs, gettingThere, venuePhotos, weather } from '../data/travel.js'
 import { wedding } from '../data/wedding.js'
 import './Venue.css'
+
+/* Small line icons for the Good to know cards. */
+const comfortIcons = {
+  weather: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </>
+  ),
+  makeup: <path d="M9 21h6M10 21V11h4v10M11 11V5l2-2v8" />,
+  iron: <path d="M3 18h18v-2a7 7 0 0 0-7-7H8a3 3 0 0 0-3 3M9 9V6h8" />,
+  chai: (
+    <>
+      <path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zM17 11h2a2 2 0 0 1 0 4h-2" />
+      <path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3" />
+    </>
+  ),
+}
+
+function ComfortIcon({ name }) {
+  return (
+    <svg className="comfort-icon" viewBox="0 0 24 24" aria-hidden="true">
+      {comfortIcons[name]}
+    </svg>
+  )
+}
 
 function VenuePhoto({ photo, ratio, className = '', sizes }) {
   const small = `/images/venue/${photo.file}-640.webp`
@@ -115,20 +141,6 @@ export default function Venue() {
                 <p>{item.text}</p>
               </Reveal>
             ))}
-            <Reveal className="venue-card venue-card--weather" delay={300}>
-              <p className="eyebrow">The weather</p>
-              <p className="venue-weather">
-                <span>
-                  {weather.day}
-                  <small>day</small>
-                </span>
-                <span>
-                  {weather.night}
-                  <small>night</small>
-                </span>
-              </p>
-              <p>{weather.note}</p>
-            </Reveal>
           </div>
         </div>
       </section>
@@ -157,6 +169,32 @@ export default function Venue() {
             <p className="hindi">प्रश्न</p>
             <h2>Good to know</h2>
           </Reveal>
+          <div className="venue-good">
+            <Reveal className="venue-card venue-card--weather">
+              <p className="eyebrow">
+                <ComfortIcon name="weather" /> Weather
+              </p>
+              <p className="venue-weather">
+                <span>
+                  {weather.day}
+                  <small>day</small>
+                </span>
+                <span>
+                  {weather.night}
+                  <small>night</small>
+                </span>
+              </p>
+              <p>{weather.note}</p>
+            </Reveal>
+            {comforts.map((item, index) => (
+              <Reveal key={item.title} className="venue-card" delay={(index + 1) * 100}>
+                <p className="eyebrow">
+                  <ComfortIcon name={item.icon} /> {item.title}
+                </p>
+                <p>{item.text}</p>
+              </Reveal>
+            ))}
+          </div>
           <div className="faq">
             {faqs.map((faq) => (
               <details key={faq.question} className="faq__item">
