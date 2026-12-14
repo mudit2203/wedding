@@ -48,6 +48,9 @@ const brideHome = { venue: venues.hornstays }
 const gulabiNagari = { venue: venues.gulabiNagari }
 const groomHome = { venue: venues.groomHome }
 
+/* Both Chak Bhats share one picture. */
+const chakBhatArt = { src: 'chak-bhat', alt: 'Illustration of the couple under a floral arch with lanterns, welcoming family', focus: 'center 88%' }
+
 /* The palace events both families share. */
 const sangeet = {
   id: 'sangeet',
@@ -165,6 +168,7 @@ export const sides = {
           dressCode: 'chak-bhat',
           about:
             'The potter’s wheel is worshipped and the maternal family is welcomed with gifts, an old Rajasthani blessing for a new home.',
+          art: chakBhatArt,
           sky: ['#efe0c4', '#d9b88a'],
         },
       ]),
@@ -230,7 +234,7 @@ export const sides = {
           dressCode: 'mayara',
           about:
             'The potter’s wheel is worshipped, and the maternal uncles arrive with the bhat: gifts and blessings that honour a mother and her brothers.',
-          art: { src: 'chak-bhat-groom', alt: 'Illustration of the couple under a floral arch with lanterns, welcoming family', focus: 'center 88%' },
+          art: chakBhatArt,
           sky: ['#fbe9c8', '#f1c27d'],
         },
         tilak,
