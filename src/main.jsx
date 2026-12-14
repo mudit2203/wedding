@@ -1,4 +1,5 @@
 // Global styles first, so each component's own CSS can build on them.
+import './styles/fonts.css'
 import './styles/tokens.css'
 import './styles/base.css'
 import { StrictMode } from 'react'

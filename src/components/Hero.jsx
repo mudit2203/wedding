@@ -96,7 +96,7 @@ export default function Hero() {
       <img
         className="hero__palace"
         src="/images/hero/palace-1400.webp"
-        srcSet="/images/hero/palace-720.webp 720w, /images/hero/palace-1400.webp 1400w"
+        srcSet="/images/hero/palace-720.webp 720w, /images/hero/palace-1080.webp 1080w, /images/hero/palace-1400.webp 1400w"
         sizes="(min-width: 64rem) 64rem, 100vw"
         alt="A watercolour of a Jaipur palace at sunrise, with palms, lotuses and two decorated camels"
         fetchPriority="high"
