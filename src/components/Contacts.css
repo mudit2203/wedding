@@ -106,3 +106,24 @@
   stroke: currentColor;
   stroke-width: 1.6;
 }
+
+/* Small links get a larger invisible touch area on phones, with no change to the look. */
+@media (pointer: coarse) {
+  .contact__phone,
+  .contact__actions a,
+  .contacts__instagram {
+    position: relative;
+  }
+
+  .contact__phone::after,
+  .contact__actions a::after,
+  .contacts__instagram::after {
+    content: '';
+    position: absolute;
+    inset: -8px -4px;
+  }
+
+  .contact__actions a::after {
+    inset: -8px 0;
+  }
+}

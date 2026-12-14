@@ -3,25 +3,8 @@ import { useSound } from '../context/SoundContext.jsx'
 import { wedding } from '../data/wedding.js'
 import Monogram from './Monogram.jsx'
 import { Diya } from './Ornaments.jsx'
+import { markOpeningSeen, openingSeen } from './openingSeen.js'
 import './Opening.css'
-
-const SEEN_KEY = 'mh-opening-seen'
-
-function alreadySeen() {
-  try {
-    return sessionStorage.getItem(SEEN_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
-function markSeen() {
-  try {
-    sessionStorage.setItem(SEEN_KEY, '1')
-  } catch {
-    // Private mode or blocked storage: the opening simply shows again next time.
-  }
-}
 
 /*
  * The first screen: a dark Sheesh Mahal arch with an unlit diya.
@@ -31,8 +14,22 @@ function markSeen() {
  * Stages: idle → lit (flame, glow, names) → leaving (fade out) → done.
  */
 export default function Opening() {
-  const { start } = useSound()
-  const [stage, setStage] = useState(() => (alreadySeen() ? 'done' : 'idle'))
+  const { prepare, start } = useSound()
+  const [stage, setStage] = useState(() => (openingSeen() ? 'done' : 'idle'))
+
+  // While the guest looks at the unlit diya, quietly fetch the song, once the
+  // page itself has finished loading.
+  useEffect(() => {
+    if (stage !== 'idle') return
+    let timer
+    const soon = () => (timer = setTimeout(prepare, 600))
+    if (document.readyState === 'complete') soon()
+    else window.addEventListener('load', soon, { once: true })
+    return () => {
+      window.removeEventListener('load', soon)
+      clearTimeout(timer)
+    }
+  }, [stage, prepare])
 
   useEffect(() => {
     if (stage === 'done') return
@@ -60,7 +57,7 @@ export default function Opening() {
   const light = () => {
     if (stage !== 'idle') return
     start()
-    markSeen()
+    markOpeningSeen()
     setStage('lit')
   }
 
