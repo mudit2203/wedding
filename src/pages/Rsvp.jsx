@@ -4,23 +4,26 @@ import Contacts from '../components/Contacts.jsx'
 import Countdown from '../components/Countdown.jsx'
 import Illustration from '../components/Illustration.jsx'
 import PageHeader from '../components/PageHeader.jsx'
-import { allEvents } from '../data/events.js'
 import { wedding } from '../data/wedding.js'
 import './Rsvp.css'
 
 /*
  * Answers are posted to a Google Apps Script web app that writes them to a
- * Google Sheet (see docs/rsvp-google-sheet.md). Set VITE_RSVP_ENDPOINT to its
+ * Google Sheet. Set VITE_RSVP_ENDPOINT to its
  * URL. Without it, the form only pretends to send, which is handy locally.
  */
 const ENDPOINT = import.meta.env.VITE_RSVP_ENDPOINT
 
-// Events held by one family carry its name, so the two Mehendis can be told apart.
-const events = allEvents.map((event) => ({
-  id: event.id,
-  label: event.side.endsWith('family') ? `${event.name} (${event.side})` : event.name,
-  date: event.date.replace(' 2027', ''),
-}))
+const arrivalDates = ['22 January', '23 January', '24 January', '25 January', '26 January', '27 January']
+const departureDates = ['25 January', '26 January', '27 January', '28 January', '29 January']
+const timesOfDay = ['Morning', 'Afternoon', 'Evening', 'Night']
+
+// Solo and Partner fix the head count; Family asks for it.
+const company = [
+  { value: 'Solo', guests: 1 },
+  { value: 'Partner', guests: 2 },
+  { value: 'Family', guests: null },
+]
 
 async function sendRsvp(data) {
   if (!ENDPOINT) {
@@ -48,17 +51,13 @@ function Petals() {
   )
 }
 
-function ThankYou({ name, attending }) {
+function ThankYou({ name }) {
   return (
     <div className="rsvp-thanks" role="status">
-      {attending && <Petals />}
-      <p className="hindi rsvp-thanks__hindi">{attending ? 'धन्यवाद' : 'आपकी कमी खलेगी'}</p>
-      <h2 className="script rsvp-thanks__title">{attending ? 'See you in Jaipur' : 'We will miss you'}</h2>
-      <p className="lead">
-        {attending
-          ? `Thank you, ${name}. We can’t wait to celebrate with you.`
-          : `Thank you for letting us know, ${name}. You will be in our hearts on the day.`}
-      </p>
+      <Petals />
+      <p className="hindi rsvp-thanks__hindi">धन्यवाद</p>
+      <h2 className="script rsvp-thanks__title">See you in Jaipur</h2>
+      <p className="lead">Thank you, {name}. We can’t wait to celebrate with you.</p>
       <Link to="/celebrations" viewTransition className="button button--ghost">
         See the celebrations
       </Link>
@@ -66,23 +65,51 @@ function ThankYou({ name, attending }) {
   )
 }
 
+/** A date and a time of day, side by side. */
+function WhenField({ id, label, dates }) {
+  return (
+    <fieldset className="field">
+      <legend>{label}</legend>
+      <div className="field-row">
+        <select id={`${id}-date`} name={`${id}Date`} aria-label={`${label}: date`} defaultValue="" required>
+          <option value="" disabled>
+            Date
+          </option>
+          {dates.map((date) => (
+            <option key={date}>{date}</option>
+          ))}
+          <option>Not sure yet</option>
+        </select>
+        <select id={`${id}-time`} name={`${id}Time`} aria-label={`${label}: time of day`} defaultValue="">
+          <option value="">Time of day</option>
+          {timesOfDay.map((time) => (
+            <option key={time}>{time}</option>
+          ))}
+        </select>
+      </div>
+    </fieldset>
+  )
+}
+
 export default function Rsvp() {
   const [status, setStatus] = useState('idle')
-  const [attending, setAttending] = useState('yes')
+  const [comingWith, setComingWith] = useState('Solo')
   const [sent, setSent] = useState(null)
 
   const handleSubmit = async (event) => {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
+    const choice = company.find((item) => item.value === comingWith)
     const data = {
       name: form.get('name').trim(),
       phone: form.get('phone').trim(),
-      email: form.get('email').trim(),
-      attending: form.get('attending'),
+      arrivalDate: form.get('arrivalDate'),
+      arrivalTime: form.get('arrivalTime'),
+      departureDate: form.get('departureDate'),
+      departureTime: form.get('departureTime'),
+      comingWith,
+      guests: String(choice.guests ?? form.get('guests')),
       side: form.get('side'),
-      guests: attending === 'yes' ? form.get('guests') : '0',
-      events: attending === 'yes' ? form.getAll('events').join(', ') : '',
-      arrival: attending === 'yes' ? form.get('arrival') : '',
       message: form.get('message').trim(),
       submittedAt: new Date().toISOString(),
     }
@@ -111,64 +138,62 @@ export default function Rsvp() {
           <Illustration name="groom" from="left" className="rsvp__groom" sizes="(min-width: 64rem) 9rem, 4.5rem" />
           <div className="rsvp__card">
             {status === 'sent' ? (
-              <ThankYou name={sent.name.split(' ')[0]} attending={sent.attending === 'yes'} />
+              <ThankYou name={sent.name.split(' ')[0]} />
             ) : (
               <form className="rsvp-form" onSubmit={handleSubmit}>
                 <div className="field">
-                  <label htmlFor="rsvp-name">Your name</label>
+                  <label htmlFor="rsvp-name">Full name</label>
                   <input id="rsvp-name" name="name" autoComplete="name" required />
                 </div>
 
-                <div className="field-row">
-                  <div className="field">
-                    <label htmlFor="rsvp-phone">Phone</label>
-                    <input id="rsvp-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" required />
-                  </div>
-                  <div className="field">
-                    <label htmlFor="rsvp-email">
-                      Email <span>optional</span>
-                    </label>
-                    <input id="rsvp-email" name="email" type="email" autoComplete="email" />
-                  </div>
+                <div className="field">
+                  <label htmlFor="rsvp-phone">Phone number</label>
+                  <input id="rsvp-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" required />
                 </div>
 
+                <WhenField id="arrival" label="Date of arrival" dates={arrivalDates} />
+                <WhenField id="departure" label="Date of departure" dates={departureDates} />
+
                 <fieldset className="field">
-                  <legend>Will you be there?</legend>
+                  <legend>Coming with</legend>
                   <div className="choices">
-                    <label className="choice">
-                      <input
-                        type="radio"
-                        name="attending"
-                        value="yes"
-                        checked={attending === 'yes'}
-                        onChange={() => setAttending('yes')}
-                      />
-                      <span>Joyfully accepts</span>
-                    </label>
-                    <label className="choice">
-                      <input
-                        type="radio"
-                        name="attending"
-                        value="no"
-                        checked={attending === 'no'}
-                        onChange={() => setAttending('no')}
-                      />
-                      <span>Regretfully declines</span>
-                    </label>
+                    {company.map((item) => (
+                      <label key={item.value} className="choice">
+                        <input
+                          type="radio"
+                          name="comingWith"
+                          value={item.value}
+                          checked={comingWith === item.value}
+                          onChange={() => setComingWith(item.value)}
+                        />
+                        <span>{item.value}</span>
+                      </label>
+                    ))}
                   </div>
                 </fieldset>
+
+                {comingWith === 'Family' && (
+                  <div className="field rsvp-form__more">
+                    <label htmlFor="rsvp-guests">How many of you, including you?</label>
+                    <select id="rsvp-guests" name="guests" defaultValue="3">
+                      {Array.from({ length: wedding.rsvpMaxGuests - 2 }, (_, i) => i + 3).map((count) => (
+                        <option key={count}>{count}</option>
+                      ))}
+                    </select>
+                  </div>
+                )}
 
                 <fieldset className="field">
                   <legend>You are with</legend>
                   <div className="choices">
                     <label className="choice">
-                      <input type="radio" name="side" value="bride" required />
+                      <input type="radio" name="side" value="Ladki wale" required />
                       <span>
                         Ladki wale <small className="hindi">लड़की वाले</small>
                       </span>
                     </label>
                     <label className="choice">
-                      <input type="radio" name="side" value="groom" />
+                      <input type="radio" name="side" value="Ladke wale" />
                       <span>
                         Ladke wale <small className="hindi">लड़के वाले</small>
                       </span>
@@ -176,49 +201,9 @@ export default function Rsvp() {
                   </div>
                 </fieldset>
 
-                {attending === 'yes' && (
-                  <div className="rsvp-form__more">
-                    <div className="field-row">
-                      <div className="field">
-                        <label htmlFor="rsvp-guests">Guests, including you</label>
-                        <select id="rsvp-guests" name="guests" defaultValue="1">
-                          {Array.from({ length: wedding.rsvpMaxGuests }, (_, i) => i + 1).map((count) => (
-                            <option key={count}>{count}</option>
-                          ))}
-                        </select>
-                      </div>
-                      <div className="field">
-                        <label htmlFor="rsvp-arrival">Arriving in Jaipur</label>
-                        <select id="rsvp-arrival" name="arrival" defaultValue="">
-                          <option value="">Not sure yet</option>
-                          <option>23 January</option>
-                          <option>24 January</option>
-                          <option>25 January</option>
-                          <option>26 January</option>
-                          <option>27 January</option>
-                        </select>
-                      </div>
-                    </div>
-
-                    <fieldset className="field">
-                      <legend>Which celebrations will you attend?</legend>
-                      <div className="checks">
-                        {events.map((item) => (
-                          <label key={item.id} className="check">
-                            <input type="checkbox" name="events" value={item.label} defaultChecked />
-                            <span>
-                              {item.label} <small>{item.date}</small>
-                            </span>
-                          </label>
-                        ))}
-                      </div>
-                    </fieldset>
-                  </div>
-                )}
-
                 <div className="field">
                   <label htmlFor="rsvp-message">
-                    A note for the couple <span>optional</span>
+                    Any note for the family <span>optional</span>
                   </label>
                   <textarea id="rsvp-message" name="message" rows="3" />
                 </div>

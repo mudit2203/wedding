@@ -4,7 +4,7 @@
  * are shared, so they are written once below and placed on both sides.
  *
  * `sky` sets the colour of the painted sky behind each event card to match its
- * time of day. `dressCode` links to an entry in dressCodes.js. `venue` is one
+ * time of day. `dressCode` is the dress code, as plain text. `venue` is one
  * of `venues` below.
  *
  * `art` (optional) puts a picture on the event card in place of the painted
@@ -15,7 +15,7 @@
  */
 import { wedding } from './wedding.js'
 
-/* Every venue once. `directions` is a Google Maps link, or null for now. */
+/* Every venue once. `directions` is a Google Maps link. */
 export const venues = {
   palace: {
     id: 'palace',
@@ -38,8 +38,8 @@ export const venues = {
   groomHome: {
     id: 'groom-home',
     name: 'The groom’s residence',
-    area: 'Address to be shared',
-    directions: null,
+    area: 'C49 Ram Nagar, Shastri Nagar, Jaipur',
+    directions: 'https://maps.app.goo.gl/usJAsq42vfr4rf5v9',
   },
 }
 
@@ -48,7 +48,7 @@ const brideHome = { venue: venues.hornstays }
 const gulabiNagari = { venue: venues.gulabiNagari }
 const groomHome = { venue: venues.groomHome }
 
-/* Both Chak Bhats share one picture. */
+/* Both Mamayro Maan (Chak Bhat) cards share one picture. */
 const chakBhatArt = { src: 'chak-bhat', alt: 'Illustration of the couple under a floral arch with lanterns, welcoming family', focus: 'center 88%' }
 
 /* The palace events both families share. */
@@ -60,7 +60,7 @@ const sangeet = {
   time: '7:00 PM onwards',
   ...palace,
   about: 'Both families take the stage. Expect rehearsed dances, unrehearsed dances and a late night.',
-  dressCode: 'sangeet',
+  dressCode: 'Sequins & Sparkles',
   art: { src: 'sangeet', alt: 'Watercolour of the families dancing to dhol under marigold garlands' },
   sky: ['#1f2a4a', '#3a3556'],
   night: true,
@@ -80,13 +80,13 @@ const tilak = {
 
 const haldi = {
   id: 'haldi',
-  name: 'Haldi Carnival',
+  name: 'Marigold Muse',
   hindi: 'हल्दी',
   side: 'Both families',
   time: '10:30 AM',
   ...palace,
   about: 'Turmeric, marigolds and a morning of colour to bless the couple before the wedding.',
-  dressCode: 'haldi',
+  dressCode: 'Shades of Orange',
   art: { src: 'haldi', alt: 'Illustration of the couple on lotus seats in a pond, sharing haldi', focus: 'center 78%' },
   sky: ['#fff1c9', '#f6c453'],
 }
@@ -99,7 +99,7 @@ const panigrahan = {
   time: 'Midnight',
   ...palace,
   about: 'The bride’s hand is placed in the groom’s, and seven pheras around the sacred fire seal seven promises for life.',
-  dressCode: 'wedding',
+  dressCode: 'Timeless Traditional',
   art: { src: 'panigrahan', alt: 'Illustration of the bride and groom seen from behind, beside a brass lamp and lotus flowers', focus: '60% 92%' },
   sky: ['#2a2238', '#4b2530'],
   night: true,
@@ -109,7 +109,7 @@ const panigrahan = {
 const baraat = {
   ...palace,
   time: '5:30 PM',
-  dressCode: 'wedding',
+  dressCode: 'Timeless Traditional',
   art: { src: 'baraat', alt: 'Paper-cut illustration of the groom on a white horse with his dancing baraat', wide: true },
   sky: ['#f6c79a', '#d9828f'],
 }
@@ -134,6 +134,7 @@ export const sides = {
         {
           id: 'bhajan-bride',
           name: 'Bhajan Jamming',
+          dressCode: 'Suits & Salwars',
           hindi: 'भजन संध्या',
           side: 'Bride’s family',
           time: '3:00 PM',
@@ -147,11 +148,11 @@ export const sides = {
         {
           id: 'mehendi-bride',
           name: 'Mehendi',
+          dressCode: 'Emerald Mehendi',
           hindi: 'मेहंदी',
           side: 'Bride’s family',
           time: '10:00 AM',
           ...brideHome,
-          dressCode: 'mehendi',
           art: { src: 'bride-mehendi', alt: 'Illustration of the bride and her friends putting on mehendi on a terrace' },
           about: 'Henna for the bride and every hand that wants it, with folk songs, chai and a lot of laughter.',
           sky: ['#f4e3c9', '#e9c9a0'],
@@ -160,12 +161,12 @@ export const sides = {
       day('day-25', '25 January 2027', '२५ जनवरी २०२७', 'Monday', [
         {
           id: 'chak-bhat-bride',
-          name: 'Chak Bhat',
+          name: 'Mamayro Maan',
           hindi: 'चाक भात',
           side: 'Bride’s family',
           time: '11:00 AM',
           ...brideHome,
-          dressCode: 'chak-bhat',
+          dressCode: 'Bandhani Swirls',
           about:
             'The potter’s wheel is worshipped and the maternal family is welcomed with gifts, an old Rajasthani blessing for a new home.',
           art: chakBhatArt,
@@ -199,6 +200,7 @@ export const sides = {
         {
           id: 'bhajan-groom',
           name: 'Bhajan Jamming',
+          dressCode: 'Suits & Salwars',
           hindi: 'भजन संध्या',
           side: 'Groom’s family',
           time: '7:00 PM',
@@ -213,11 +215,11 @@ export const sides = {
         {
           id: 'mehendi-groom',
           name: 'Mehendi',
+          dressCode: 'Emerald Mehendi',
           hindi: 'मेहंदी',
           side: 'Groom’s family',
           time: '10:00 AM',
           ...gulabiNagari,
-          dressCode: 'mehendi',
           about: 'The groom’s side gathers for its own morning of henna and music.',
           art: { src: 'mehendi-groom', alt: 'Illustration of the groom at the Mehendi, with family seated under a marigold tent', focus: 'center 64%' },
           sky: ['#f6ead3', '#e8cfa6'],
@@ -226,12 +228,12 @@ export const sides = {
       day26([
         {
           id: 'chak-bhat-groom',
-          name: 'Chak Bhat',
+          name: 'Mamayro Maan',
           hindi: 'चाक भात',
           side: 'Groom’s family',
           time: '11:00 AM',
           ...palace,
-          dressCode: 'mayara',
+          dressCode: 'Bandhani Swirls',
           about:
             'The potter’s wheel is worshipped, and the maternal uncles arrive with the bhat: gifts and blessings that honour a mother and her brothers.',
           art: chakBhatArt,
@@ -257,24 +259,3 @@ export const sides = {
 }
 
 export const sideOrder = ['groom', 'bride']
-
-/* The venues one side's guests will visit, in the order they first come up. */
-export const venuesFor = (side) => [
-  ...new Map(side.days.flatMap((day) => day.events.map((event) => [event.venue.id, event.venue]))).values(),
-]
-
-/*
- * Every event once, in date order, for the RSVP form. Shared events appear on
- * both sides under the same id, so they are only listed once.
- */
-export const allEvents = (() => {
-  const seen = new Map()
-  for (const key of sideOrder) {
-    for (const { date, events } of sides[key].days) {
-      for (const event of events) {
-        if (!seen.has(event.id)) seen.set(event.id, { ...event, date })
-      }
-    }
-  }
-  return [...seen.values()].sort((a, b) => parseInt(a.date) - parseInt(b.date))
-})()

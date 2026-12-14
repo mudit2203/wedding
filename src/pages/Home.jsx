@@ -16,7 +16,8 @@ const explore = [
     hindi: 'हमारी कहानी',
     title: 'Our Story',
     text: 'From the same school corridors to forever.',
-    image: '/images/photos/roka-480.webp',
+    image: '/images/photos/bougainvillea-bench-480.webp',
+    focus: '50% 92%',
   },
   {
     to: '/celebrations',
@@ -24,14 +25,6 @@ const explore = [
     title: 'Celebrations',
     text: 'Five days of rituals, music and colour, for both families.',
     image: '/images/venue/palace-evening-640.webp',
-  },
-  {
-    to: '/wardrobe-guide',
-    hindi: 'पहनावा',
-    title: 'Wardrobe Guide',
-    text: 'What to wear to each event.',
-    image: '/images/guide/rack-mayara.webp',
-    contain: true,
   },
   {
     to: '/venue',
@@ -160,8 +153,8 @@ function Explore() {
           {explore.map((item, index) => (
             <Reveal as="li" key={item.to} delay={index * 100}>
               <Link to={item.to} viewTransition className="explore__card">
-                <div className={`explore__image ${item.contain ? 'explore__image--contain' : ''}`}>
-                  <img src={item.image} alt="" loading="lazy" />
+                <div className="explore__image">
+                  <img src={item.image} alt="" loading="lazy" style={{ objectPosition: item.focus }} />
                 </div>
                 <p className="hindi explore__hindi">{item.hindi}</p>
                 <h3>{item.title}</h3>

@@ -11,7 +11,7 @@ export const profiles = [
     initial: 'M',
     intro:
       'A psychologist by profession and a calm, patient listener by nature. Happiest with a cup of matcha and a plate of sushi.',
-    photos: ['bougainvilleaBench', 'seaClose', 'pampas'],
+    photos: ['manubhaBlue', 'manubhaLights', 'manubhaStreet'],
     facts: [
       { label: 'Profession', value: 'Psychologist' },
       { label: 'Can’t live without', value: 'Matcha' },
@@ -27,7 +27,7 @@ export const profiles = [
     initial: 'H',
     intro:
       'An entrepreneur who plans everything, from business to birthdays. Runs on chai, and is always first on the dance floor.',
-    photos: ['garden', 'festiveLights', 'traditional'],
+    photos: ['himanshuBoat', 'himanshuDhoti', 'himanshuSunset'],
     facts: [
       { label: 'Profession', value: 'Entrepreneur' },
       { label: 'Can’t live without', value: 'Chai' },

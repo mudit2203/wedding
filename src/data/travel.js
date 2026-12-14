@@ -25,9 +25,16 @@ export const gettingThere = [
 
 export const weather = {
   day: '22°C',
-  night: '7°C',
-  note: 'Bright, dry winter days and cold nights. Pack a shawl or jacket for the evening events.',
+  night: '8°C',
+  note: 'Typical for Jaipur in late January, not a forecast: bright, dry days and cold nights. Pack a shawl or jacket for the evening events.',
 }
+
+/* Small comforts at the venue, shown beside the weather under Good to know. */
+export const comforts = [
+  { icon: 'makeup', title: 'Makeup', text: 'Makeup for women available.' },
+  { icon: 'iron', title: 'Ironing', text: 'Ironing available.' },
+  { icon: 'chai', title: 'Chai & Maggi', text: '24x7 chai, coffee and your favourite steaming Maggi.' },
+]
 
 export const explore = [
   { kind: 'See', name: 'Amer Fort', note: 'Go early, before the crowds and the heat.' },

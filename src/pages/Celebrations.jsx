@@ -4,8 +4,7 @@ import Monogram from '../components/Monogram.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import { Birds, Shutters } from '../components/Scenery.jsx'
 import Reveal from '../components/Reveal.jsx'
-import { dressCodes } from '../data/dressCodes.js'
-import { sideOrder, sides, venuesFor } from '../data/events.js'
+import { sideOrder, sides } from '../data/events.js'
 import './Celebrations.css'
 
 const Pin = () => (
@@ -34,43 +33,7 @@ function DirectionsButton({ venue }) {
   )
 }
 
-/** The days a side meets at a venue, e.g. "23, 24 & 25 January". */
-function dayList(side, venue) {
-  const numbers = side.days
-    .filter((day) => day.events.some((event) => event.venue.id === venue.id))
-    .map((day) => parseInt(day.date))
-  const last = numbers.pop()
-  return `${numbers.length ? `${numbers.join(', ')} & ` : ''}${last} January`
-}
-
-/** Every venue this side will visit, each with its address and directions. */
-function Venues({ side }) {
-  return (
-    <section className="side-venues" aria-labelledby="side-venues-title">
-      <h2 id="side-venues-title" className="eyebrow side-venues__title">
-        Where to find us
-      </h2>
-      <ul className="side-venues__list">
-        {venuesFor(side).map((venue) => (
-          <li key={venue.id} className="venue-stop">
-            <span className="venue-stop__pin" aria-hidden="true">
-              <Pin />
-            </span>
-            <div>
-              <p className="venue-stop__name">{venue.name}</p>
-              <p className="venue-stop__area">{venue.area}</p>
-              <p className="venue-stop__when">{dayList(side, venue)}</p>
-            </div>
-            <DirectionsButton venue={venue} />
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
-
 function Postcard({ event, date }) {
-  const dressCode = event.dressCode ? dressCodes[event.dressCode] : null
   return (
     <article
       id={event.id}
@@ -128,15 +91,10 @@ function Postcard({ event, date }) {
 
         <DirectionsButton venue={event.venue} />
 
-        {dressCode && (
-          <Link to={`/wardrobe-guide#${event.dressCode}`} viewTransition className="postcard__dress">
-            <span className="postcard__swatches" aria-hidden="true">
-              {dressCode.colours.slice(0, 4).map((colour) => (
-                <i key={colour.name} style={{ background: colour.hex }} />
-              ))}
-            </span>
-            Wardrobe guide · {dressCode.theme}
-          </Link>
+        {event.dressCode && (
+          <p className="postcard__dress">
+            <span>Dress Code:</span> {event.dressCode}
+          </p>
         )}
       </div>
     </article>
@@ -263,8 +221,6 @@ export default function Celebrations() {
       </PageHeader>
 
       <div className="celebrations container">
-        <Venues side={side} />
-
         {side.days.map((day, index) => (
           <section key={day.id} id={day.id} className="day" aria-labelledby={`${day.id}-title`}>
             <Reveal as="header" className="day__header">

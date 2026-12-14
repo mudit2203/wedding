@@ -9,16 +9,10 @@ import { usePauseOffscreen } from './hooks/usePauseOffscreen.js'
 import Home from './pages/Home.jsx'
 
 // Every page but Home loads on demand, so the first visit stays light.
-// The guide used to live at /dress-code; old links (with their #event) still land on it.
-function OldWardrobeLink() {
-  const { hash } = useLocation()
-  return <Navigate to={{ pathname: '/wardrobe-guide', hash }} replace />
-}
 
 const Story = lazy(() => import('./pages/Story.jsx'))
 const Couple = lazy(() => import('./pages/Couple.jsx'))
 const Celebrations = lazy(() => import('./pages/Celebrations.jsx'))
-const DressCode = lazy(() => import('./pages/DressCode.jsx'))
 const Venue = lazy(() => import('./pages/Venue.jsx'))
 const Contact = lazy(() => import('./pages/Contact.jsx'))
 const Rsvp = lazy(() => import('./pages/Rsvp.jsx'))
@@ -79,8 +73,9 @@ export default function App() {
           <Route path="couple" element={<Couple />} />
           <Route path="celebrations" element={<Celebrations />} />
           <Route path="celebrations/:side" element={<Celebrations />} />
-          <Route path="wardrobe-guide" element={<DressCode />} />
-          <Route path="dress-code" element={<OldWardrobeLink />} />
+          {/* The Wardrobe Guide page was removed; old links land on Celebrations. */}
+          <Route path="wardrobe-guide" element={<Navigate to="/celebrations" replace />} />
+          <Route path="dress-code" element={<Navigate to="/celebrations" replace />} />
           <Route path="venue" element={<Venue />} />
           <Route path="contact" element={<Contact />} />
           <Route path="moments" element={<Navigate to="/contact" replace />} />
