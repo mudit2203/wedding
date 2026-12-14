@@ -9,7 +9,8 @@
  *
  * `art` (optional) puts a picture on the event card in place of the painted
  * sky: add public/images/celebrations/<art>-640.webp and -1280.webp, then set
- * `art: { src: '<art>', alt: 'what it shows' }` on the event.
+ * `art: { src: '<art>', alt: 'what it shows' }` on the event. Add
+ * `focus: 'center 80%'` to keep a low-placed subject in view when cropped.
  */
 import { wedding } from './wedding.js'
 
@@ -81,6 +82,7 @@ const haldi = {
   ...palace,
   about: 'Turmeric, marigolds and a morning of colour to bless the couple before the wedding.',
   dressCode: 'haldi',
+  art: { src: 'haldi', alt: 'Illustration of the couple on lotus seats in a pond, sharing haldi', focus: 'center 78%' },
   sky: ['#fff1c9', '#f6c453'],
 }
 

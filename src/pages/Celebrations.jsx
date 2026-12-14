@@ -84,6 +84,7 @@ function Postcard({ event, date }) {
             srcSet={`/images/celebrations/${event.art.src}-640.webp 640w, /images/celebrations/${event.art.src}-1280.webp 1280w`}
             sizes="(max-width: 36rem) 100vw, 38vw"
             alt={event.art.alt}
+            style={event.art.focus ? { objectPosition: event.art.focus } : undefined}
             loading="lazy"
             decoding="async"
           />
