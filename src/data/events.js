@@ -134,6 +134,7 @@ export const sides = {
         {
           id: 'bhajan-bride',
           name: 'Bhajan Jamming',
+          dressCode: 'Suits & Salwars',
           hindi: 'भजन संध्या',
           side: 'Bride’s family',
           time: '3:00 PM',
@@ -147,6 +148,7 @@ export const sides = {
         {
           id: 'mehendi-bride',
           name: 'Mehendi',
+          dressCode: 'Emerald Mehendi',
           hindi: 'मेहंदी',
           side: 'Bride’s family',
           time: '10:00 AM',
@@ -198,6 +200,7 @@ export const sides = {
         {
           id: 'bhajan-groom',
           name: 'Bhajan Jamming',
+          dressCode: 'Suits & Salwars',
           hindi: 'भजन संध्या',
           side: 'Groom’s family',
           time: '7:00 PM',
@@ -212,6 +215,7 @@ export const sides = {
         {
           id: 'mehendi-groom',
           name: 'Mehendi',
+          dressCode: 'Emerald Mehendi',
           hindi: 'मेहंदी',
           side: 'Groom’s family',
           time: '10:00 AM',
