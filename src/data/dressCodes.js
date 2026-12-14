@@ -8,7 +8,7 @@ export const dressCodes = {
   mehendi: {
     event: 'Mehendi',
     eventHindi: 'मेहंदी',
-    when: '24 January · Evening',
+    when: '24 & 25 January · Morning',
     theme: 'Emerald Mehandi Evening',
     themeHindi: 'हरियाली',
     style: 'Festive Indian',
@@ -28,7 +28,7 @@ export const dressCodes = {
   'chak-bhat': {
     event: 'Chak & Bhat',
     eventHindi: 'चाक भात',
-    when: '25 January',
+    when: '25 January · Bride’s side',
     theme: 'Rajputi Poshak & Bandej',
     themeHindi: 'राजपूती पोशाक',
     style: 'Chak in Rajputi poshak, Bhat in traditional bandej',
@@ -48,7 +48,7 @@ export const dressCodes = {
   mayara: {
     event: 'Mamayro Maan',
     eventHindi: 'मायरा',
-    when: '26 January · Noon · Indoors',
+    when: '26 January · 11 AM · Groom’s Chak Bhat',
     theme: 'Bandhani Swirls',
     themeHindi: 'बांधनी',
     style: 'Traditional Indian',
@@ -68,7 +68,7 @@ export const dressCodes = {
   sangeet: {
     event: 'Sangeet Night',
     eventHindi: 'संगीत संध्या',
-    when: '26 January · 8 PM onward',
+    when: '26 January · 7 PM onwards',
     theme: 'The Shimmer Sangeet',
     themeHindi: 'चमक-दमक',
     style: 'Indo-Western',
@@ -88,7 +88,7 @@ export const dressCodes = {
   haldi: {
     event: 'Haldi Carnival',
     eventHindi: 'हल्दी',
-    when: '27 January · 11 AM',
+    when: '27 January · 10:30 AM',
     theme: 'Orange Bloom Haldi',
     themeHindi: 'गेंदे के रंग',
     style: 'Bright & breezy festive Indian',
