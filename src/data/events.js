@@ -95,6 +95,7 @@ const panigrahan = {
   ...palace,
   about: 'The bride’s hand is placed in the groom’s, and seven pheras around the sacred fire seal seven promises for life.',
   dressCode: 'wedding',
+  art: { src: 'panigrahan', alt: 'Illustration of the bride and groom seen from behind, beside a brass lamp and lotus flowers', focus: '60% 92%' },
   sky: ['#2a2238', '#4b2530'],
   night: true,
 }
