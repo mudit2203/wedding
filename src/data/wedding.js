@@ -36,12 +36,12 @@ export const wedding = {
 
   families: {
     bride: {
-      hindi: 'श्री विष्णु कुमार शर्मा एवं श्रीमती अंजना शर्मा की सुपुत्री',
-      english: 'Daughter of Mr Vishnu Kumar Sharma & Mrs Anjana Sharma',
+      hindi: 'श्रीमती अंजना शर्मा एवं श्री विष्णु कुमार शर्मा की सुपुत्री',
+      english: 'Daughter of Mrs Anjana Sharma & Mr Vishnu Kumar Sharma',
     },
     groom: {
-      hindi: 'श्री रामनिवास गोयल एवं श्रीमती सुनीता अग्रवाल के सुपुत्र',
-      english: 'Son of Mr Ramniwas Goyal & Mrs Sunita Agarwal',
+      hindi: 'श्रीमती सुनीता अग्रवाल एवं श्री रामनिवास गोयल के सुपुत्र',
+      english: 'Son of Mrs Sunita Agarwal & Mr Ramniwas Goyal',
     },
   },
 }
