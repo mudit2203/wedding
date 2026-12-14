@@ -71,6 +71,7 @@ const tilak = {
   time: '5:00 PM',
   ...palace,
   about: 'The bride’s family marks the groom’s forehead with tilak and welcomes him as their own.',
+  art: { src: 'tilak', alt: 'Watercolour of the couple standing together under a peach pavilion', focus: 'center 68%' },
   sky: ['#f6c79a', '#d9828f'],
 }
 
