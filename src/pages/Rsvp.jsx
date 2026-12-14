@@ -98,7 +98,7 @@ export default function Rsvp() {
     <>
       <PageHeader
         art="lotus"
-        hindi="पधारो म्हारे देस"
+        hindi="आपकी उपस्थिति प्रार्थनीय है"
         title="Will you join us?"
         intro={`Please let us know by ${wedding.rsvpBy}, so we can plan your stay and the celebrations.`}
       />
@@ -179,7 +179,7 @@ export default function Rsvp() {
                       <div className="field">
                         <label htmlFor="rsvp-guests">Guests, including you</label>
                         <select id="rsvp-guests" name="guests" defaultValue="1">
-                          {[1, 2, 3, 4, 5, 6].map((count) => (
+                          {Array.from({ length: wedding.rsvpMaxGuests }, (_, i) => i + 1).map((count) => (
                             <option key={count}>{count}</option>
                           ))}
                         </select>

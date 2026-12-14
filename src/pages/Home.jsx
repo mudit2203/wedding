@@ -78,9 +78,8 @@ function Invitation() {
 
             <div className="invitation__when">
               <p className="eyebrow">{wedding.dateLabel}</p>
-              <p className="invitation__venue">
-                {wedding.venue.name}, {wedding.venue.city}
-              </p>
+              <p className="invitation__venue">{wedding.venue.name}</p>
+              <p className="invitation__address">{wedding.venue.address}</p>
               <p className="muted">Celebrations from {wedding.celebrationDates}</p>
             </div>
           </div>

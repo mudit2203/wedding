@@ -1,25 +1,24 @@
 /*
- * Our Story chapters. The text is a placeholder written from the outline the
- * couple shared; it will be replaced with their own words.
+ * Our Story chapters, written from the couple's own notes.
  */
 export const chapters = [
   {
     id: 'school',
     when: 'School years',
     title: 'Same school, different worlds',
-    text: 'We walked the same corridors for years, sat through the same assemblies and somehow never said hello. Looking back, the universe was just taking its time.',
+    text: 'We walked the same corridors for years and knew each other well enough, yet it never went beyond a quick hi-hello whenever our paths happened to cross. Looking back, the universe was just taking its time.',
     photo: null,
   },
   {
     id: 'diwali',
-    when: 'Diwali, 2022',
+    when: 'Diwali, 2021',
     title: 'A spark in the diya light',
     text: 'Years later, a Diwali evening brought us into the same room. One conversation turned into the whole night, and both of us went home wondering why it had taken so long.',
     photo: 'festiveLights',
   },
   {
     id: 'friends',
-    when: '2023 – 2025',
+    when: '2022 – 2026',
     title: 'Best friends first',
     text: 'Long calls, longer drives, beaches, bad jokes and every big decision talked through together. We became each other’s first phone call.',
     photo: 'seaLaugh',
@@ -28,14 +27,14 @@ export const chapters = [
     id: 'love',
     when: 'Somewhere along the way',
     title: 'And then, love',
-    text: 'There was no single moment, just a slow certainty that this was it. One evening he went down on one knee, and she said yes before he had finished asking.',
+    text: 'There was no single moment, just a slow certainty that this was it. Somewhere along the way, what we had grew into something more than friendship. We both knew it was meant to be, yet neither of us said it out loud, until life brought us to that corner where we finally decided, “iss dosti ko ab rishte mein badalte hain.” And yes, he went down on one knee to ask properly before we made it official.',
     photo: 'proposal',
   },
   {
     id: 'roka',
     when: '21 June 2026',
     title: 'Roka',
-    text: 'With both families together and a lot of happy tears, we made it official. Best friends, now for the rest of our lives.',
+    text: 'With both our families and all our friends around us, and a lot of happy tears, we made it official. Best friends, now for the rest of our lives.',
     photo: 'roka',
   },
   {

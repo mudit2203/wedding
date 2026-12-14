@@ -70,6 +70,7 @@ export const days = [
     date: '26 January 2027',
     dateHindi: '२६ जनवरी २०२७',
     weekday: 'Tuesday',
+    art: 'musicians', // Folk musicians beside the day's heading, for Sangeet night
     events: [
       {
         id: 'mayara',

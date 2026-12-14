@@ -14,7 +14,7 @@ export const profiles = [
     photos: ['bougainvilleaBench', 'seaClose', 'pampas'],
     facts: [
       { label: 'Profession', value: 'Psychologist' },
-      { label: 'Can’t live without', value: 'A cup of matcha' },
+      { label: 'Can’t live without', value: 'Matcha' },
       { label: 'Favourite food', value: 'Sushi, always sushi' },
       { label: 'Best known for', value: 'Staying calm and truly listening' },
     ],
@@ -30,18 +30,17 @@ export const profiles = [
     photos: ['garden', 'festiveLights', 'traditional'],
     facts: [
       { label: 'Profession', value: 'Entrepreneur' },
-      { label: 'Can’t live without', value: 'Masala chai' },
-      { label: 'Favourite food', value: 'Pyaaz kachori and dal baati churma' },
+      { label: 'Can’t live without', value: 'Chai' },
+      { label: 'Favourite food', value: 'Chole kulche and pyaaz kachori' },
       { label: 'Most likely to', value: 'Plan every detail, for everyone' },
     ],
   },
 ]
 
 export const numbers = [
-  { value: 'Since school', label: 'in the same corridors' },
-  { value: '4', label: 'years as best friends' },
+  { value: 'Since school', label: 'known each other' },
+  { value: '5', label: 'years as best friends' },
   { value: '1,000+', label: 'cups of chai and matcha' },
-  { value: '1', label: 'question, and one yes' },
 ]
 
 // "Who is more likely to…" — tap a card to reveal the answer.

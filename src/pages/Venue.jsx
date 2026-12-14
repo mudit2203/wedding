@@ -59,7 +59,7 @@ export default function Venue() {
         art="lotus"
         hindi="विवाह स्थल"
         title="Venue & Travel"
-        intro={`${venue.name}, ${venue.city}. Our home for the celebrations on ${venue.dates}.`}
+        intro={`${venue.name}, ${venue.address}. Our home for the celebrations on ${venue.dates}.`}
       />
 
       <section className="venue-hero container">
@@ -81,6 +81,7 @@ export default function Venue() {
           <Reveal className="venue-where__text">
             <p className="hindi venue-where__hindi">रूप गढ़ पैलेस</p>
             <h2>{venue.name}</h2>
+            <p className="venue-where__address">{venue.address}</p>
             <p className="lead">
               A white palace with terraces, lawns and an open-air amphitheatre, on the edge of Jaipur. The Mayara,
               Sangeet, Haldi and the wedding itself all take place here.

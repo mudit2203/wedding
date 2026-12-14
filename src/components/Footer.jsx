@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { instagram, navLinks, wedding } from '../data/wedding.js'
-import Illustration from './Illustration.jsx'
 import LineArt from './LineArt.jsx'
 import Monogram from './Monogram.jsx'
 import './Footer.css'
@@ -17,7 +16,10 @@ export default function Footer() {
           {wedding.bride} &amp; {wedding.groom}
         </p>
         <p className="eyebrow footer__meta">
-          {wedding.dateLabel} · {wedding.venue.name}, {wedding.city}
+          <span>{wedding.dateLabel}</span>
+          <span>
+            {wedding.venue.name}, {wedding.venue.address}
+          </span>
         </p>
         <nav className="footer__links" aria-label="Footer">
           <Link to="/" viewTransition>
@@ -38,9 +40,6 @@ export default function Footer() {
             {instagram.handle}
           </a>
         </p>
-      </div>
-      <div className="footer__scene">
-        <Illustration name="musicians" motion="bob" from="left" className="footer__musicians" sizes="(min-width: 80rem) 13rem, 9rem" />
       </div>
     </footer>
   )
