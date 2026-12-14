@@ -135,6 +135,13 @@
     border-color 0.3s var(--ease);
 }
 
+.choice span::after {
+  /* A slightly larger invisible touch area around each pill. */
+  content: '';
+  position: absolute;
+  inset: -6px -2px;
+}
+
 .choice small {
   font-size: 0.8em;
   opacity: 0.7;

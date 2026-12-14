@@ -160,7 +160,8 @@ textarea {
 /* Page transitions (View Transitions API, ignored where unsupported) */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.45s;
+  /* Short enough that a tap feels instant, long enough to stay soft. */
+  animation-duration: 0.26s;
   animation-timing-function: var(--ease);
 }
 

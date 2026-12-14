@@ -35,10 +35,6 @@
   transform: scaleX(-1);
 }
 
-.page-header__art--rajnigandha {
-  width: clamp(3rem, 1.5rem + 5vw, 6rem);
-}
-
 @media (max-width: 40rem) {
   .page-header__art {
     bottom: var(--space-3);

@@ -76,3 +76,18 @@
   margin-inline: auto;
   opacity: 0.8;
 }
+
+/* A larger invisible touch area for the small footer links on phones. */
+@media (pointer: coarse) {
+  .footer__links a,
+  .footer__hashtag a {
+    position: relative;
+  }
+
+  .footer__links a::after,
+  .footer__hashtag a::after {
+    content: '';
+    position: absolute;
+    inset: -8px -10px;
+  }
+}

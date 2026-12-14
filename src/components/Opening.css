@@ -10,6 +10,9 @@
   overflow: hidden;
   background: radial-gradient(120% 80% at 50% 100%, #24261a 0%, var(--dark) 60%);
   color: var(--ivory);
+  /* iPhones ignore the body scroll lock, so stop swipes here moving the page behind. */
+  touch-action: none;
+  overscroll-behavior: contain;
   transition: opacity 1.2s var(--ease), visibility 1.2s;
 }
 
@@ -65,6 +68,8 @@
   position: absolute;
   inset: auto 0 0;
   height: min(92vh, 760px);
+  /* On phones, measure against the screen with the browser bars showing, so the arch top isn't cut off. */
+  height: min(92svh, 760px);
   display: flex;
   justify-content: center;
   pointer-events: none;

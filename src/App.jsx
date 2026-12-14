@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import Footer from './components/Footer.jsx'
 import Nav from './components/Nav.jsx'
@@ -7,16 +7,9 @@ import SoundToggle from './components/SoundToggle.jsx'
 import { SoundProvider } from './context/SoundContext.jsx'
 import { usePauseOffscreen } from './hooks/usePauseOffscreen.js'
 import Home from './pages/Home.jsx'
+import { pages, prefetchFor, prefetchPages } from './routes.js'
 
-// Every page but Home loads on demand, so the first visit stays light.
-
-const Story = lazy(() => import('./pages/Story.jsx'))
-const Couple = lazy(() => import('./pages/Couple.jsx'))
-const Celebrations = lazy(() => import('./pages/Celebrations.jsx'))
-const Venue = lazy(() => import('./pages/Venue.jsx'))
-const Contact = lazy(() => import('./pages/Contact.jsx'))
-const Rsvp = lazy(() => import('./pages/Rsvp.jsx'))
-const NotFound = lazy(() => import('./pages/NotFound.jsx'))
+const { Story, Couple, Celebrations, Venue, Contact, Rsvp, NotFound } = pages
 
 /**
  * On a new page, start at the top, or at the #section in the link. Pages load
@@ -44,8 +37,29 @@ function ScrollToTop() {
   return null
 }
 
+/**
+ * Loads every page's code in the background once the guest starts using the
+ * site, and the page behind a link the moment a finger or pointer reaches for it.
+ */
+function usePrefetch() {
+  useEffect(() => {
+    const cancel = prefetchPages()
+    const reach = (event) => {
+      const link = event.target.closest?.('a[href^="/"]')
+      if (link) prefetchFor(new URL(link.href).pathname)
+    }
+    const events = ['pointerover', 'touchstart', 'focusin']
+    events.forEach((type) => document.addEventListener(type, reach, { passive: true }))
+    return () => {
+      cancel()
+      events.forEach((type) => document.removeEventListener(type, reach))
+    }
+  }, [])
+}
+
 function Layout() {
   usePauseOffscreen()
+  usePrefetch()
 
   return (
     <>

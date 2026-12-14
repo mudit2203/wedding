@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { wedding } from '../data/wedding.js'
 import { MONOGRAM_PATH, MONOGRAM_VIEWBOX } from './Monogram.jsx'
+import { openingSeen } from './openingSeen.js'
 import './Hero.css'
 
 /*
@@ -12,16 +13,6 @@ import './Hero.css'
  *
  * The whole opening is CSS animation, started once by adding `is-playing`.
  */
-
-const SEEN_KEY = 'mh-opening-seen'
-
-function openingSeen() {
-  try {
-    return sessionStorage.getItem(SEEN_KEY) === '1'
-  } catch {
-    return true
-  }
-}
 
 // The sprays we fly through: which cut-out, where it starts and where it leaves to.
 const FLIGHT = [
