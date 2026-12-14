@@ -2,9 +2,11 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import Illustration from '../components/Illustration.jsx'
 import Monogram from '../components/Monogram.jsx'
 import PageHeader from '../components/PageHeader.jsx'
+import { placeholder } from '../components/placeholder.js'
 import { Birds, Shutters } from '../components/Scenery.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { sideOrder, sides } from '../data/events.js'
+import previews from '../data/placeholders/celebrations.js'
 import './Celebrations.css'
 
 const Pin = () => (
@@ -41,11 +43,18 @@ function Postcard({ event, date }) {
       style={{ '--sky-top': event.sky[0], '--sky-bottom': event.sky[1] }}
     >
       {event.art ? (
-        <div className="postcard__scene postcard__scene--art">
+        <div
+          className="postcard__scene postcard__scene--art"
+          style={placeholder(previews[event.art.src], event.art.focus)}
+        >
           <img
             src={`/images/celebrations/${event.art.src}-640.webp`}
-            srcSet={`/images/celebrations/${event.art.src}-640.webp 640w, /images/celebrations/${event.art.src}-1280.webp 1280w`}
-            sizes="(max-width: 36rem) 100vw, 38vw"
+            srcSet={[640, 1080, 1280].map((width) => `/images/celebrations/${event.art.src}-${width}.webp ${width}w`).join(', ')}
+            sizes={
+              event.art.wide
+                ? '(max-width: 36rem) 90vw, (max-width: 80rem) 50vw, 40rem'
+                : '(max-width: 36rem) 90vw, (max-width: 80rem) 35vw, 28rem'
+            }
             alt={event.art.alt}
             style={event.art.focus ? { objectPosition: event.art.focus } : undefined}
             loading="lazy"
@@ -113,11 +122,18 @@ const scene = (name, widths) => ({
   srcSet: widths.map((width) => `/images/gathbandhan/${name}-${width}.webp ${width}w`).join(', '),
 })
 
+const SCENE_WIDTHS = [900, 1350, 1800]
+const SCENE_SIZES = '(min-width: 52rem) 56rem, 110vw'
+
+// The first picture a guest sees here, loaded early when they reach for a link to this page (see src/routes.js).
+// eslint-disable-next-line react/only-export-components
+export const lead = [{ srcSet: scene('scene', SCENE_WIDTHS).srcSet, sizes: SCENE_SIZES }]
+
 function Scene({ sizes, lazy }) {
   return (
     <span className="side-card__scene" aria-hidden="true">
       <img
-        {...scene('scene', [900, 1800])}
+        {...scene('scene', SCENE_WIDTHS)}
         sizes={sizes}
         alt=""
         width="900"
@@ -163,7 +179,7 @@ function SideCard({ side, compact = false, tied = false }) {
       className={`side-card side-card--${side.id} ${compact ? 'side-card--compact' : ''}`}
     >
       <span className="side-card__arch">
-        <Scene sizes={compact ? '12rem' : '(min-width: 52rem) 56rem, 110vw'} lazy={compact} />
+        <Scene sizes={compact ? '12rem' : SCENE_SIZES} lazy={compact} />
         {tied && <Knot />}
       </span>
       <span className="side-card__text">

@@ -46,7 +46,7 @@ function usePrefetch() {
     const cancel = prefetchPages()
     const reach = (event) => {
       const link = event.target.closest?.('a[href^="/"]')
-      if (link) prefetchFor(new URL(link.href).pathname)
+      if (link) prefetchFor(new URL(link.href).pathname, true)
     }
     const events = ['pointerover', 'touchstart', 'focusin']
     events.forEach((type) => document.addEventListener(type, reach, { passive: true }))
