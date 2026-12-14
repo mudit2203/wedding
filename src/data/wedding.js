@@ -63,7 +63,6 @@ export const navLinks = [
   { to: '/story', label: 'Our Story', hindi: 'हमारी कहानी' },
   { to: '/couple', label: 'Bride & Groom', hindi: 'वर-वधू' },
   { to: '/celebrations', label: 'Celebrations', hindi: 'उत्सव' },
-  { to: '/wardrobe-guide', label: 'Wardrobe Guide', hindi: 'पहनावा' },
   { to: '/venue', label: 'Venue & Travel', hindi: 'विवाह स्थल' },
   { to: '/contact', label: 'Contact', hindi: 'संपर्क' },
 ]

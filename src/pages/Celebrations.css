@@ -271,28 +271,18 @@
 }
 
 .postcard__dress {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  justify-self: start;
-  margin-top: var(--space-2);
+  margin: var(--space-2) 0 0;
   font-family: var(--font-sans);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
   color: var(--olive);
-  text-underline-offset: 4px;
 }
 
-.postcard__swatches {
-  display: flex;
-}
-
-.postcard__swatches i {
-  width: 0.9rem;
-  height: 0.9rem;
-  margin-left: -4px;
-  border: 2px solid var(--paper);
-  border-radius: 50%;
+.postcard__dress span {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.7rem;
 }
 
 @media (max-width: 36rem) {

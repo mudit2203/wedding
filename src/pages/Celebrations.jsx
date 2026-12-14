@@ -4,7 +4,6 @@ import Monogram from '../components/Monogram.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import { Birds, Shutters } from '../components/Scenery.jsx'
 import Reveal from '../components/Reveal.jsx'
-import { dressCodes } from '../data/dressCodes.js'
 import { sideOrder, sides } from '../data/events.js'
 import './Celebrations.css'
 
@@ -35,7 +34,6 @@ function DirectionsButton({ venue }) {
 }
 
 function Postcard({ event, date }) {
-  const dressCode = event.dressCode ? dressCodes[event.dressCode] : null
   return (
     <article
       id={event.id}
@@ -93,15 +91,10 @@ function Postcard({ event, date }) {
 
         <DirectionsButton venue={event.venue} />
 
-        {dressCode && (
-          <Link to={`/wardrobe-guide#${event.dressCode}`} viewTransition className="postcard__dress">
-            <span className="postcard__swatches" aria-hidden="true">
-              {dressCode.colours.slice(0, 4).map((colour) => (
-                <i key={colour.name} style={{ background: colour.hex }} />
-              ))}
-            </span>
-            Wardrobe guide · {dressCode.theme}
-          </Link>
+        {event.dressCode && (
+          <p className="postcard__dress">
+            <span>Dress Code:</span> {event.dressCode}
+          </p>
         )}
       </div>
     </article>

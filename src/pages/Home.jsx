@@ -26,14 +26,6 @@ const explore = [
     image: '/images/venue/palace-evening-640.webp',
   },
   {
-    to: '/wardrobe-guide',
-    hindi: 'पहनावा',
-    title: 'Wardrobe Guide',
-    text: 'What to wear to each event.',
-    image: '/images/guide/rack-mayara.webp',
-    contain: true,
-  },
-  {
     to: '/venue',
     hindi: 'विवाह स्थल',
     title: 'Venue & Travel',
@@ -160,7 +152,7 @@ function Explore() {
           {explore.map((item, index) => (
             <Reveal as="li" key={item.to} delay={index * 100}>
               <Link to={item.to} viewTransition className="explore__card">
-                <div className={`explore__image ${item.contain ? 'explore__image--contain' : ''}`}>
+                <div className="explore__image">
                   <img src={item.image} alt="" loading="lazy" />
                 </div>
                 <p className="hindi explore__hindi">{item.hindi}</p>
