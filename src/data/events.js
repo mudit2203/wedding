@@ -214,6 +214,7 @@ export const sides = {
           ...gulabiNagari,
           dressCode: 'mehendi',
           about: 'The groom’s side gathers for its own morning of henna and music.',
+          art: { src: 'mehendi-groom', alt: 'Illustration of the groom at the Mehendi, with family seated under a marigold tent', focus: 'center 64%' },
           sky: ['#f6ead3', '#e8cfa6'],
         },
       ]),
