@@ -8,6 +8,13 @@ export const venuePhotos = [
   { file: 'grounds', alt: 'The palace grounds and stepped amphitheatre', ratio: '1 / 1', maxWidth: 700 },
 ]
 
+/** The two sizes each venue picture is saved at, as an <img> srcSet. */
+export function venueSources(photo) {
+  const small = `/images/venue/${photo.file}-640.webp`
+  const large = `/images/venue/${photo.file}-1280.webp`
+  return { src: photo.maxWidth > 640 ? large : small, srcSet: `${small} 640w, ${large} ${photo.maxWidth}w` }
+}
+
 export const gettingThere = [
   {
     title: 'By air',

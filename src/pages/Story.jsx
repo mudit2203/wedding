@@ -5,15 +5,10 @@ import Photo from '../components/Photo.jsx'
 import { WordReveal } from '../components/Scenery.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { useInView } from '../hooks/useInView.js'
-import { photoSources } from '../data/photos.js'
+import { lead } from '../data/lead.js'
 import { chapters, storyStack } from '../data/story.js'
 import './Story.css'
 
-const STACK_SIZES = '16rem'
-
-// The first picture a guest sees here, loaded early when they reach for a link to this page (see src/routes.js).
-// eslint-disable-next-line react/only-export-components
-export const lead = [{ srcSet: photoSources(storyStack[0]).srcSet, sizes: STACK_SIZES }]
 
 /** A pile of polaroids that shuffles one card to the back every few seconds. */
 function PolaroidStack() {
@@ -31,7 +26,7 @@ function PolaroidStack() {
       {order.map((id, index) => (
         <div key={id} className="stack__card" style={{ '--i': index, zIndex: order.length - index }}>
           {/* All eager: the shuffle brings each one to the front within seconds. */}
-          <Photo id={id} shape="polaroid" ratio="4 / 5" sizes={STACK_SIZES} eager priority={index === 0} />
+          <Photo id={id} shape="polaroid" ratio="4 / 5" sizes={lead.story.sizes} eager priority={index === 0} />
         </div>
       ))}
     </div>
