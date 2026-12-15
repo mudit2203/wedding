@@ -6,6 +6,7 @@ import { placeholder } from '../components/placeholder.js'
 import { Birds, Shutters } from '../components/Scenery.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { sideOrder, sides } from '../data/events.js'
+import { lead } from '../data/lead.js'
 import previews from '../data/placeholders/celebrations.js'
 import './Celebrations.css'
 
@@ -123,11 +124,6 @@ const scene = (name, widths) => ({
 })
 
 const SCENE_WIDTHS = [900, 1350, 1800]
-const SCENE_SIZES = '(min-width: 52rem) 56rem, 110vw'
-
-// The first picture a guest sees here, loaded early when they reach for a link to this page (see src/routes.js).
-// eslint-disable-next-line react/only-export-components
-export const lead = [{ srcSet: scene('scene', SCENE_WIDTHS).srcSet, sizes: SCENE_SIZES }]
 
 function Scene({ sizes, lazy }) {
   return (
@@ -179,7 +175,7 @@ function SideCard({ side, compact = false, tied = false }) {
       className={`side-card side-card--${side.id} ${compact ? 'side-card--compact' : ''}`}
     >
       <span className="side-card__arch">
-        <Scene sizes={compact ? '12rem' : SCENE_SIZES} lazy={compact} />
+        <Scene sizes={compact ? '12rem' : lead.celebrations.sizes} lazy={compact} />
         {tied && <Knot />}
       </span>
       <span className="side-card__text">

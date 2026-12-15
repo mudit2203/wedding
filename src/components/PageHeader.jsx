@@ -14,8 +14,8 @@ export default function PageHeader({ hindi, title, intro, art, children }) {
       <Garland />
       {art && (
         <>
-          <LineArt name={art} className="page-header__art page-header__art--left" />
-          <LineArt name={art} className="page-header__art page-header__art--right" />
+          <LineArt name={art} className="page-header__art page-header__art--left" eager />
+          <LineArt name={art} className="page-header__art page-header__art--right" eager />
         </>
       )}
       <Birds />

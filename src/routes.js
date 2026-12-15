@@ -49,15 +49,14 @@ function preloadImage({ srcSet, sizes }) {
 
 /**
  * Starts loading the page a link points to, e.g. '/celebrations/groom'. When
- * the guest is reaching for that link (`withPictures`), the first pictures the
- * page shows (its `lead` export) start loading too.
+ * the guest is reaching for that link (`withPicture`), the page's first big
+ * picture (src/data/lead.js, written into index.html) starts loading too.
  */
-export function prefetchFor(pathname, withPictures = false) {
+export function prefetchFor(pathname, withPicture = false) {
   const path = '/' + (pathname.split('/')[1] ?? '')
-  if (!loaders[path]) return
-  load(path)
-    .then((page) => withPictures && page.lead?.forEach(preloadImage))
-    .catch(() => loading.delete(path))
+  const picture = window.__leadPictures?.[pathname]
+  if (withPicture && picture) preloadImage(picture)
+  if (loaders[path]) load(path).catch(() => loading.delete(path))
 }
 
 /**
