@@ -10,13 +10,13 @@ export const profiles = [
     name: 'Manubha',
     initial: 'M',
     intro:
-      'A psychologist by profession and a calm, patient listener by nature. Happiest with a cup of matcha and a plate of sushi.',
+      'A psychologist who loves understanding people as much as exploring the world. Thoughtful by nature, a little particular about the details and happiest around good food, meaningful conversations and new experiences.',
     photos: ['manubhaBlue', 'manubhaLights', 'manubhaStreet'],
     facts: [
       { label: 'Profession', value: 'Psychologist' },
       { label: 'Can’t live without', value: 'Matcha' },
-      { label: 'Favourite food', value: 'Sushi, always sushi' },
-      { label: 'Best known for', value: 'Staying calm and truly listening' },
+      { label: 'Favourite food', value: 'Sushi and chilli garlic noodles' },
+      { label: 'Most likely to', value: 'Find a café wherever she goes' },
     ],
   },
   {
@@ -26,19 +26,19 @@ export const profiles = [
     name: 'Himanshu',
     initial: 'H',
     intro:
-      'An entrepreneur who plans everything, from business to birthdays. Runs on chai, and is always first on the dance floor.',
+      'An entrepreneur by profession, a planner by nature and someone who believes every little detail deserves a plan. Loves bringing people together, celebrating every occasion and is always ready for a cup of masala chai or a spot on the dance floor.',
     photos: ['himanshuBoat', 'himanshuDhoti', 'himanshuSunset'],
     facts: [
       { label: 'Profession', value: 'Entrepreneur' },
-      { label: 'Can’t live without', value: 'Chai' },
+      { label: 'Can’t live without', value: 'Masala chai' },
       { label: 'Favourite food', value: 'Chole kulche and pyaaz kachori' },
-      { label: 'Most likely to', value: 'Plan every detail, for everyone' },
+      { label: 'Most likely to', value: 'Turn any occasion into a celebration' },
     ],
   },
 ]
 
 export const numbers = [
-  { value: 'Since school', label: 'known each other' },
+  { value: 'Since 2012', label: 'known each other' },
   { value: '5', label: 'years as best friends' },
   { value: '1,000+', label: 'cups of chai and matcha' },
 ]
@@ -46,9 +46,10 @@ export const numbers = [
 // "Who is more likely to…" — tap a card to reveal the answer.
 export const quiz = [
   { question: 'Who said “I love you” first?', answer: 'Himanshu' },
-  { question: 'Who is the better listener?', answer: 'Manubha' },
-  { question: 'Who plans every trip?', answer: 'Himanshu' },
   { question: 'Who is the better dancer?', answer: 'Himanshu' },
   { question: 'Who cries at movies?', answer: 'Both of us' },
   { question: 'Who wins every argument?', answer: 'Manubha' },
+  { question: 'Who is most likely to laugh at the wrong moment?', answer: 'Himanshu' },
+  { question: 'Who is most likely to bargain while shopping?', answer: 'Himanshu' },
+  { question: 'Who is most likely to spend more time choosing a restaurant?', answer: 'Manubha' },
 ]
