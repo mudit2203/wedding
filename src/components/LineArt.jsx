@@ -13,7 +13,7 @@ const SIZES = {
   rajnigandha: [140, 395],
 }
 
-export default function LineArt({ name, className = '' }) {
+export default function LineArt({ name, className = '', eager = false }) {
   const [width, height] = SIZES[name] ?? []
   return (
     <img
@@ -22,7 +22,7 @@ export default function LineArt({ name, className = '' }) {
       height={height}
       alt=""
       aria-hidden="true"
-      loading="lazy"
+      loading={eager ? 'eager' : 'lazy'}
       className={`line-art line-art--${name} ${className}`.trim()}
     />
   )

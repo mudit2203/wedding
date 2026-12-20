@@ -5,7 +5,8 @@ import { Rickshaw } from '../components/Scenery.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { placeholder } from '../components/placeholder.js'
 import previews from '../data/placeholders/venue.js'
-import { comforts, explore, faqs, gettingThere, venuePhotos, weather } from '../data/travel.js'
+import { lead } from '../data/lead.js'
+import { comforts, explore, faqs, gettingThere, venuePhotos, venueSources, weather } from '../data/travel.js'
 import { wedding } from '../data/wedding.js'
 import './Venue.css'
 
@@ -34,18 +35,6 @@ function ComfortIcon({ name }) {
     </svg>
   )
 }
-
-function venueSources(photo) {
-  const small = `/images/venue/${photo.file}-640.webp`
-  const large = `/images/venue/${photo.file}-1280.webp`
-  return { src: photo.maxWidth > 640 ? large : small, srcSet: `${small} 640w, ${large} ${photo.maxWidth}w` }
-}
-
-const FRONT_SIZES = '(min-width: 60rem) 60vw, 100vw'
-
-// The first picture a guest sees here, loaded early when they reach for a link to this page (see src/routes.js).
-// eslint-disable-next-line react/only-export-components
-export const lead = [{ srcSet: venueSources(venuePhotos[0]).srcSet, sizes: FRONT_SIZES }]
 
 function VenuePhoto({ photo, ratio, className = '', sizes, priority = false }) {
   const { src, srcSet } = venueSources(photo)
@@ -104,7 +93,7 @@ export default function Venue() {
 
       <section className="venue-hero container">
         <Reveal className="venue-hero__main">
-          <VenuePhoto photo={front} ratio="10 / 11" sizes={FRONT_SIZES} className="venue-photo--arch" priority />
+          <VenuePhoto photo={front} ratio="10 / 11" sizes={lead.venue.sizes} className="venue-photo--arch" priority />
         </Reveal>
         <div className="venue-hero__side">
           <Reveal delay={120}>
