@@ -165,14 +165,25 @@ textarea {
   animation-timing-function: var(--ease);
 }
 
+/*
+ * Reduced motion (a phone setting many people switch on, some to save battery):
+ * nothing flies, falls, slides or sways, but things may still fade in softly
+ * and the diya still flickers. Each component's CSS says what changes; most
+ * swap their movement for this fade.
+ */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
   }
 }
 

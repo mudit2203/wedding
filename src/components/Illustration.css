@@ -48,9 +48,9 @@
   }
 }
 
+/* Reduced motion: fade in place and stay still. */
 @media (prefers-reduced-motion: reduce) {
   .illustration {
-    opacity: 1;
     transform: none;
   }
 

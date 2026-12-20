@@ -263,3 +263,14 @@
     padding: var(--space-6) var(--space-5);
   }
 }
+
+/* Reduced motion: the thank-you fades in, without the falling petals. */
+@media (prefers-reduced-motion: reduce) {
+  .rsvp-thanks {
+    animation-name: fade-in;
+  }
+
+  .petals {
+    display: none;
+  }
+}
