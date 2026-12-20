@@ -60,7 +60,7 @@
 
 .page-header__hindi {
   font-size: var(--step-1);
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .page-header__title {
@@ -96,7 +96,7 @@
 
 .day-links__item .eyebrow {
   font-size: 0.62rem;
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .page-header__action {

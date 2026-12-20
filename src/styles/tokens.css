@@ -19,6 +19,9 @@
   --blush: #f1d3d3;
   --gulabi: #d9828f;
   --crimson: #9f2b3e;
+  /* Darker gold and sage for small text, so labels stay readable on phones in daylight (4.5:1 on ivory). */
+  --gold-text: #8a6926;
+  --sage-text: #6f7347;
 
   --text: #2b2c22;
   --text-soft: #5b5c48;

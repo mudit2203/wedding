@@ -81,7 +81,7 @@
   margin-left: var(--space-1);
   letter-spacing: 0.06em;
   text-transform: none;
-  color: var(--sage-mid);
+  color: var(--sage-text);
 }
 
 .field input,
@@ -150,7 +150,7 @@
 
 .choice small {
   font-size: 0.8em;
-  opacity: 0.7;
+  opacity: 0.85;
 }
 
 .choice input:checked + span {
@@ -197,7 +197,7 @@
 
 .rsvp-thanks__hindi {
   font-size: var(--step-1);
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .rsvp-thanks__title {
@@ -261,7 +261,7 @@
 }
 
 .rsvp-countdown .eyebrow {
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 @media (max-width: 36rem) {

@@ -39,7 +39,7 @@
 }
 
 .venue-where__hindi {
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .venue-where__text h2 {
@@ -98,7 +98,7 @@
 
 .venue-heading .hindi {
   font-size: var(--step-1);
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .venue-heading h2 {
@@ -167,7 +167,7 @@
 }
 
 .venue-card .eyebrow {
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .venue-card--weather {
@@ -245,7 +245,7 @@
 
 .faq__item summary::after {
   content: '+';
-  color: var(--gold);
+  color: var(--gold-text);
   transition: rotate 0.3s var(--ease);
 }
 

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Contacts from '../components/Contacts.jsx'
 import Countdown from '../components/Countdown.jsx'
@@ -40,8 +40,28 @@ async function sendRsvp(data) {
     return
   }
   // Apps Script does not answer CORS preflights, so send a simple form post.
-  await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) })
+  // Give up after a while on a weak signal, so the button never says
+  // "Sending…" forever; the guest can then simply try again.
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 25000)
+  try {
+    await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data), signal: controller.signal })
+  } finally {
+    clearTimeout(timer)
+  }
 }
+
+/** Shows `message` on the field the way the browser shows its own "please fill in" notes. */
+function flag(field, message) {
+  field.setCustomValidity(message)
+  field.reportValidity()
+  const clear = () => field.setCustomValidity('')
+  field.addEventListener('input', clear, { once: true })
+  field.addEventListener('change', clear, { once: true })
+}
+
+// "24 January" -> 24, so arrival and departure can be compared.
+const dayOf = (value) => (value && value !== notSure ? parseInt(value, 10) : null)
 
 // Each petal gets its own sideways drift and fall time, so they don't move in step.
 const petals = Array.from({ length: 14 }, (_, index) => ({
@@ -108,10 +128,27 @@ export default function Rsvp() {
   const [status, setStatus] = useState('idle')
   const [comingWith, setComingWith] = useState('Solo')
   const [sent, setSent] = useState(null)
+  // Guards against a double tap sending the same RSVP twice.
+  const sending = useRef(false)
 
   const handleSubmit = async (event) => {
     event.preventDefault()
-    const form = new FormData(event.currentTarget)
+    if (sending.current) return
+    const formElement = event.currentTarget
+    const form = new FormData(formElement)
+
+    const digits = form.get('phone').replace(/\D/g, '')
+    if (digits.length < 10 || digits.length > 15) {
+      flag(formElement.elements.phone, 'Please enter a mobile number with 10 digits, e.g. 98290 12345.')
+      return
+    }
+    const arrives = dayOf(form.get('arrivalDate'))
+    const leaves = dayOf(form.get('departureDate'))
+    if (arrives && leaves && leaves < arrives) {
+      flag(formElement.elements.departureDate, 'Your departure date is before your arrival date.')
+      return
+    }
+
     const choice = company.find((item) => item.value === comingWith)
     const data = {
       name: form.get('name').trim(),
@@ -129,13 +166,18 @@ export default function Rsvp() {
       submittedAt: new Date().toISOString(),
     }
 
+    sending.current = true
     setStatus('sending')
     try {
       await sendRsvp(data)
       setSent(data)
       setStatus('sent')
+      // The thank-you card is much shorter than the form: bring it into view.
+      requestAnimationFrame(() => document.querySelector('.rsvp__card')?.scrollIntoView({ block: 'center' }))
     } catch {
-      setStatus('error')
+      setStatus(navigator.onLine === false ? 'offline' : 'error')
+    } finally {
+      sending.current = false
     }
   }
 
@@ -226,6 +268,11 @@ export default function Rsvp() {
                 {status === 'error' && (
                   <p className="rsvp-form__error" role="alert">
                     Something went wrong. Please try again, or call one of the family contacts below.
+                  </p>
+                )}
+                {status === 'offline' && (
+                  <p className="rsvp-form__error" role="alert">
+                    You seem to be offline. Your answers are still here: tap Send again once you have signal.
                   </p>
                 )}
 

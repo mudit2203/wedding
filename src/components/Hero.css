@@ -230,7 +230,7 @@
 
 .hero__line--1 {
   font-size: var(--step-1);
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .hero__names {
@@ -242,7 +242,7 @@
 
 .hero__names span {
   font-size: 0.6em;
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .hero__line--3 {
