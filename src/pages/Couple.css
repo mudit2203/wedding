@@ -64,7 +64,7 @@
 }
 
 .profile__text .eyebrow {
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .profile__name {
@@ -85,7 +85,7 @@
 .profile__fact dt {
   margin-bottom: var(--space-1);
   font-size: 0.68rem;
-  color: var(--sage-mid);
+  color: var(--sage-text);
 }
 
 .profile__fact dd {
@@ -155,7 +155,7 @@
 
 .quiz__header .hindi {
   font-size: var(--step-1);
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .quiz__header h2 {
@@ -201,7 +201,7 @@
 
 .quiz-card__front .eyebrow {
   font-size: 0.66rem;
-  color: var(--sage-mid);
+  color: var(--sage-text);
 }
 
 .quiz-card__back {

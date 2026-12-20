@@ -36,7 +36,7 @@
 }
 
 .day__hindi {
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .day__title {
@@ -187,7 +187,7 @@
 
 .postcard__side {
   font-size: 0.66rem;
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .postcard__name {
@@ -211,7 +211,7 @@
 
 .postcard__details dt {
   font-size: 0.62rem;
-  color: var(--sage-mid);
+  color: var(--sage-text);
 }
 
 .postcard__details dd {
@@ -265,7 +265,7 @@
   padding: 0;
   background: none;
   box-shadow: none;
-  color: var(--sage-mid);
+  color: var(--sage-text);
   text-transform: none;
   letter-spacing: 0.06em;
 }
@@ -283,7 +283,7 @@
 }
 
 .postcard__dress-label {
-  color: var(--gold);
+  color: var(--gold-text);
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-size: 0.7rem;
@@ -563,7 +563,7 @@
 }
 
 .side-card__hindi {
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .side-card__name {
@@ -576,7 +576,7 @@
 .side-card__meta {
   display: grid;
   font-size: 0.66rem;
-  color: var(--sage-mid);
+  color: var(--sage-text);
 }
 
 .side-card__cta {
