@@ -9,8 +9,9 @@ import './Rsvp.css'
 
 /*
  * Answers are posted to a Google Apps Script web app that writes them to a
- * Google Sheet. Set VITE_RSVP_ENDPOINT to its
- * URL. Without it, the form only pretends to send, which is handy locally.
+ * Google Sheet (rsvp-backend/Code.gs). Set VITE_RSVP_ENDPOINT to its URL;
+ * setup steps are in rsvp-backend/README.md. Without it, the form only
+ * pretends to send, which is handy locally.
  */
 const ENDPOINT = import.meta.env.VITE_RSVP_ENDPOINT
 

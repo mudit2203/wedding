@@ -17,7 +17,7 @@ Open the URL Vite prints (usually http://localhost:5173).
 - Colours and fonts: `src/index.css` and `src/App.css`
 - Sections: `src/components/` (Hero, Countdown, Events, Rsvp)
 
-The RSVP form currently only logs to the console; connect it to a backend, Google Form, or email service in `src/components/Rsvp.jsx`.
+RSVPs go to a Google Sheet through a small Apps Script web app. Setup steps: [`rsvp-backend/README.md`](rsvp-backend/README.md).
 
 ## Build
 
