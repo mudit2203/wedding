@@ -16,7 +16,14 @@ function leadPictures() {
   }
 }
 
+// Older phones still in use (iPhones on iOS 14-16, older Android browsers and
+// the in-app browsers of WhatsApp and Instagram) can't run the newest
+// JavaScript and CSS, and would show a blank page or no animations. Build for
+// them too; modern phones lose nothing.
+const browsers = ['chrome80', 'edge88', 'firefox78', 'safari13.1', 'ios13.4']
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), leadPictures()],
+  build: { target: browsers, cssTarget: browsers },
 })
