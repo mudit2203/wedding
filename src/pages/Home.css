@@ -80,6 +80,21 @@
   color: var(--olive-deep);
 }
 
+.invitation__parents {
+  letter-spacing: 0.16em;
+}
+
+/* One parent per line, never broken mid-name (except on the very narrowest phones). */
+.invitation__parents span {
+  display: block;
+}
+
+@media (min-width: 360px) {
+  .invitation__parents span {
+    white-space: nowrap;
+  }
+}
+
 .invitation__amp {
   font-size: var(--step-3);
   color: var(--gold);

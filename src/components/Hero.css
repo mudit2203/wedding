@@ -459,20 +459,14 @@
   }
 }
 
-/* With reduced motion, show the finished scene and skip the flight. */
+/*
+ * With reduced motion there is no flight and nothing rises or settles: the
+ * monogram writes itself in place, then the palace, touches and lines fade in.
+ */
 @media (prefers-reduced-motion: reduce) {
   .hero__flight,
   .hero__petals {
     display: none;
-  }
-
-  .hero__palace,
-  .hero__line,
-  .hero__corner,
-  .touch {
-    opacity: 1;
-    scale: 1;
-    animation: none !important;
   }
 
   .hero__mark {
@@ -481,9 +475,44 @@
     animation: none !important;
   }
 
-  .hero__monogram path {
-    fill-opacity: 1;
-    stroke-opacity: 0;
-    animation: none !important;
+  .is-playing .hero__monogram path {
+    animation-delay: 0.2s, 1.2s;
+  }
+
+  .is-playing .hero__palace {
+    translate: -50% 0;
+    animation: fade-in 1.4s var(--ease) 0.6s both;
+  }
+
+  .touch {
+    scale: 1;
+  }
+
+  .is-playing .touch {
+    animation: fade-in 0.8s var(--ease) 1.4s both;
+  }
+
+  .is-playing .hero__corner {
+    animation: fade-in 1.4s var(--ease) 0.8s both;
+  }
+
+  .is-playing .hero__line {
+    animation-name: fade-in;
+  }
+
+  .is-playing .hero__line--1 {
+    animation-delay: 1.5s;
+  }
+
+  .is-playing .hero__line--2 {
+    animation-delay: 1.7s;
+  }
+
+  .is-playing .hero__line--3 {
+    animation-delay: 1.95s;
+  }
+
+  .is-playing .hero__line--4 {
+    animation-delay: 2.15s;
   }
 }

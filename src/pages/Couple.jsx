@@ -4,14 +4,9 @@ import Photo from '../components/Photo.jsx'
 import { Shutters } from '../components/Scenery.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { numbers, profiles, quiz } from '../data/couple.js'
-import { photoSources } from '../data/photos.js'
+import { lead } from '../data/lead.js'
 import './Couple.css'
 
-const MAIN_SIZES = '(min-width: 52rem) 22rem, 70vw'
-
-// The first picture a guest sees here, loaded early when they reach for a link to this page (see src/routes.js).
-// eslint-disable-next-line react/only-export-components
-export const lead = [{ srcSet: photoSources(profiles[0].photos[0]).srcSet, sizes: MAIN_SIZES }]
 
 function Profile({ profile, flip, first }) {
   const [main, ...more] = profile.photos
@@ -22,7 +17,7 @@ function Profile({ profile, flip, first }) {
           {profile.initial}
         </span>
         <Reveal className="profile__main">
-          <Photo id={main} shape="arch" ratio="3 / 4" sizes={MAIN_SIZES} priority={first}>
+          <Photo id={main} shape="arch" ratio="3 / 4" sizes={lead.couple.sizes} priority={first}>
             <Shutters />
           </Photo>
         </Reveal>

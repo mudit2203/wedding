@@ -152,8 +152,12 @@
   }
 }
 
+/* Reduced motion: the strands fade in where they hang, and don't sway. */
 @media (prefers-reduced-motion: reduce) {
-  .garland__strand,
+  .garland__strand {
+    animation: fade-in 1.2s var(--ease) var(--drop) both;
+  }
+
   .garland__leaves li {
     animation: none;
   }

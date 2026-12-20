@@ -11,7 +11,15 @@
     <meta name="theme-color" content="#2b2e1c" />
     <meta property="og:title" content="Manubha &amp; Himanshu · 27.01.2027 · Jaipur" />
     <meta property="og:description" content="You are warmly invited. आप सादर आमंत्रित हैं।" />
-    <meta property="og:image" content="/images/photos/roka-960.webp" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://wedding-beta-snowy.vercel.app/" />
+    <!-- Link preview (WhatsApp, iMessage, etc.): must be an absolute URL and a JPEG, 1200x630. -->
+    <meta property="og:image" content="https://wedding-beta-snowy.vercel.app/images/invite-preview.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Manubha and Himanshu smiling and showing their rings" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- The two fonts every page uses first; the rest load as needed (see src/styles/fonts.css). -->
     <link rel="preload" href="/fonts/cormorant-garamond-latin-2fed1d.woff2" as="font" type="font/woff2" crossorigin />
@@ -20,5 +28,24 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <!--
+      A very old phone browser can't run the site's code. Rather than leave the
+      guest a blank page, show the essentials once the page has loaded.
+    -->
+    <script>
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          if (window.__siteStarted) return
+          document.getElementById('root').innerHTML =
+            '<div style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0.75rem;padding:2rem;text-align:center;background:#fbf8ec;color:#2b2e1c;font-family:Georgia,serif">' +
+            '<p style="margin:0;color:#a4243b">आप सादर आमंत्रित हैं</p>' +
+            '<h1 style="margin:0;font-weight:400;font-size:2rem">Manubha &amp; Himanshu</h1>' +
+            '<p style="margin:0">Wednesday, 27 January 2027</p>' +
+            '<p style="margin:0">Roop Garh Palace, Opp. Amity University, Delhi Road, Jaipur</p>' +
+            '<p style="margin:1.5rem 0 0;max-width:22rem;font-size:0.95rem;opacity:0.8">This invitation needs a newer browser. Please open the link in the latest Chrome or Safari.</p>' +
+            '</div>'
+        }, 1500)
+      })
+    </script>
   </body>
 </html>

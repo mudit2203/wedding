@@ -3,9 +3,11 @@ import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import Footer from './components/Footer.jsx'
 import Nav from './components/Nav.jsx'
 import Opening from './components/Opening.jsx'
+import PageError from './components/PageError.jsx'
 import SoundToggle from './components/SoundToggle.jsx'
 import { SoundProvider } from './context/SoundContext.jsx'
 import { usePauseOffscreen } from './hooks/usePauseOffscreen.js'
+import { useWarmPictures } from './hooks/useWarmPictures.js'
 import Home from './pages/Home.jsx'
 import { pages, prefetchFor, prefetchPages } from './routes.js'
 
@@ -58,8 +60,10 @@ function usePrefetch() {
 }
 
 function Layout() {
+  const { pathname } = useLocation()
   usePauseOffscreen()
   usePrefetch()
+  useWarmPictures()
 
   return (
     <>
@@ -67,9 +71,11 @@ function Layout() {
       <Opening />
       <Nav />
       <main>
-        <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
-          <Outlet />
-        </Suspense>
+        <PageError page={pathname}>
+          <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
+            <Outlet />
+          </Suspense>
+        </PageError>
       </main>
       <SoundToggle className="sound--floating" />
       <Footer />

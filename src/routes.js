@@ -1,4 +1,5 @@
 import { lazy } from 'react'
+import { reloadOnce } from './reloadOnce.js'
 
 /*
  * Every page but Home is its own small chunk, so the first visit stays light.
@@ -19,18 +20,37 @@ const loaders = {
 const loading = new Map()
 
 function load(path) {
-  if (!loading.has(path)) loading.set(path, loaders[path]())
+  if (!loading.has(path)) {
+    const page = loaders[path]()
+    // Forget a failed attempt, so the next tap tries again.
+    page.catch(() => loading.delete(path))
+    loading.set(path, page)
+  }
   return loading.get(path)
 }
 
+/**
+ * A page whose code failed to arrive. Usually the site was updated while it
+ * was open: reload once to get the new version. Otherwise (no connection) the
+ * error shows the "try again" message (see PageError in App.jsx).
+ */
+function page(importPage) {
+  return lazy(() =>
+    importPage().catch((error) => {
+      if (reloadOnce()) return new Promise(() => {})
+      throw error
+    }),
+  )
+}
+
 export const pages = {
-  Story: lazy(() => load('/story')),
-  Couple: lazy(() => load('/couple')),
-  Celebrations: lazy(() => load('/celebrations')),
-  Venue: lazy(() => load('/venue')),
-  Contact: lazy(() => load('/contact')),
-  Rsvp: lazy(() => load('/rsvp')),
-  NotFound: lazy(() => import('./pages/NotFound.jsx')),
+  Story: page(() => load('/story')),
+  Couple: page(() => load('/couple')),
+  Celebrations: page(() => load('/celebrations')),
+  Venue: page(() => load('/venue')),
+  Contact: page(() => load('/contact')),
+  Rsvp: page(() => load('/rsvp')),
+  NotFound: page(() => import('./pages/NotFound.jsx')),
 }
 
 const preloaded = new Set()
@@ -49,15 +69,14 @@ function preloadImage({ srcSet, sizes }) {
 
 /**
  * Starts loading the page a link points to, e.g. '/celebrations/groom'. When
- * the guest is reaching for that link (`withPictures`), the first pictures the
- * page shows (its `lead` export) start loading too.
+ * the guest is reaching for that link (`withPicture`), the page's first big
+ * picture (src/data/lead.js, written into index.html) starts loading too.
  */
-export function prefetchFor(pathname, withPictures = false) {
+export function prefetchFor(pathname, withPicture = false) {
   const path = '/' + (pathname.split('/')[1] ?? '')
-  if (!loaders[path]) return
-  load(path)
-    .then((page) => withPictures && page.lead?.forEach(preloadImage))
-    .catch(() => loading.delete(path))
+  const picture = window.__leadPictures?.[pathname]
+  if (withPicture && picture) preloadImage(picture)
+  if (loaders[path]) load(path).catch(() => {})
 }
 
 /**
@@ -68,7 +87,7 @@ export function prefetchPages() {
   if (navigator.connection?.saveData) return () => {}
   const events = ['pointerdown', 'keydown', 'scroll']
   const idle = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 300))
-  const run = () => Object.keys(loaders).forEach(prefetchFor)
+  const run = () => Object.keys(loaders).forEach((path) => prefetchFor(path))
   const stop = () => events.forEach((type) => window.removeEventListener(type, begin))
   function begin() {
     stop()
