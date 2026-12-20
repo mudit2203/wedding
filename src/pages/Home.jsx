@@ -7,6 +7,7 @@ import LineArt from '../components/LineArt.jsx'
 import { Divider } from '../components/Ornaments.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { Rickshaw, Unroll } from '../components/Scenery.jsx'
+import previews from '../data/placeholders/celebrations.js'
 import { wedding } from '../data/wedding.js'
 import './Home.css'
 
@@ -24,7 +25,9 @@ const explore = [
     hindi: 'उत्सव',
     title: 'Celebrations',
     text: 'Five days of rituals, music and colour, for both families.',
-    image: '/images/venue/palace-evening-640.webp',
+    image: '/images/celebrations/couple-arch-640.webp',
+    srcSet: '/images/celebrations/couple-arch-640.webp 640w, /images/celebrations/couple-arch-960.webp 960w',
+    preview: previews['couple-arch'],
   },
   {
     to: '/venue',
@@ -153,8 +156,19 @@ function Explore() {
           {explore.map((item, index) => (
             <Reveal as="li" key={item.to} delay={index * 100}>
               <Link to={item.to} viewTransition className="explore__card">
-                <div className="explore__image">
-                  <img src={item.image} alt="" loading="lazy" style={{ objectPosition: item.focus }} />
+                <div
+                  className="explore__image"
+                  style={item.preview ? { backgroundImage: `url(${item.preview})` } : undefined}
+                >
+                  <img
+                    src={item.image}
+                    srcSet={item.srcSet}
+                    sizes={item.srcSet ? '(min-width: 60rem) 30vw, 90vw' : undefined}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    style={{ objectPosition: item.focus }}
+                  />
                 </div>
                 <p className="hindi explore__hindi">{item.hindi}</p>
                 <h3>{item.title}</h3>
