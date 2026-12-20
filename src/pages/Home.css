@@ -310,7 +310,7 @@
   overflow: hidden;
   margin-bottom: var(--space-3);
   border-radius: 999px 999px var(--radius) var(--radius);
-  background: var(--ivory);
+  background: var(--ivory) center / cover no-repeat;
 }
 
 .explore__image img {
