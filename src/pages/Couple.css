@@ -218,3 +218,16 @@
 .quiz-card.is-shown .quiz-card__back {
   transform: rotateY(0deg);
 }
+
+.couple__end {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  margin-top: var(--space-9);
+  text-align: center;
+}
+
+.couple__end-line {
+  font-size: var(--step-3);
+  color: var(--crimson);
+}

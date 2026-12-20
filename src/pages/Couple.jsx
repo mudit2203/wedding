@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import PageHeader from '../components/PageHeader.jsx'
 import Photo from '../components/Photo.jsx'
 import { Shutters } from '../components/Scenery.jsx'
@@ -109,6 +110,12 @@ export default function Couple() {
             ))}
           </div>
         </div>
+        <Reveal className="couple__end narrow">
+          <p className="script couple__end-line">now come celebrate with us</p>
+          <Link to="/celebrations" viewTransition className="button button--ghost">
+            See the celebrations
+          </Link>
+        </Reveal>
       </section>
     </>
   )
