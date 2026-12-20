@@ -38,8 +38,7 @@ export const profiles = [
 ]
 
 export const numbers = [
-  { value: '1', label: 'school, where our paths never crossed' },
-  { value: 'Since 2012', label: 'known each other' },
+  { value: 'Since 2012', label: 'known each other, from school' },
   { value: '5', label: 'years as best friends' },
   { value: '1,000+', label: 'cups of chai and matcha' },
 ]

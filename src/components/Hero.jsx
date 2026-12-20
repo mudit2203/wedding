@@ -34,7 +34,7 @@ const PETALS = Array.from({ length: 12 }, (_, i) => ({
   drift: ((i % 2 ? 1 : -1) * (20 + ((i * 11) % 30))) / 10,
 }))
 
-const spray = (piece) => `/images/hero/bougainvillea-${piece}.webp`
+const spray = (piece) => `/images/hero/bougainvillea-${piece}-hd.webp`
 
 function Petal() {
   return (
