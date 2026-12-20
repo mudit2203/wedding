@@ -38,7 +38,7 @@ export const weather = {
 
 /* Small comforts at the venue, shown beside the weather under Good to know. */
 export const comforts = [
-  { icon: 'makeup', title: 'Makeup', text: 'Makeup for women available.' },
+  { icon: 'ev', title: 'EV charging', text: 'EV charging station available at the venue.' },
   { icon: 'iron', title: 'Ironing', text: 'Ironing available.' },
   { icon: 'chai', title: 'Chai & Maggi', text: '24x7 chai, coffee and your favourite steaming Maggi.' },
 ]
@@ -54,16 +54,8 @@ export const explore = [
 
 export const faqs = [
   {
-    question: 'Where should we stay?',
-    answer: 'Rooms at Roop Garh Palace are reserved for family on 26 and 27 January. We will share details with you directly.',
-  },
-  {
     question: 'Will there be transport between events?',
     answer: 'Yes. Shuttles will run between the hotels and the palace. Timings will be shared closer to the date.',
-  },
-  {
-    question: 'Are children welcome?',
-    answer: 'Of course. It wouldn’t be a family wedding without them.',
   },
   {
     question: 'Who do we call if we get lost?',
