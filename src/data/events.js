@@ -89,7 +89,7 @@ export const dressPalettes = {
     colours: [
       { name: 'Coral', hex: '#ff5757' },
       { name: 'Maroon', hex: '#b33b49' },
-      { name: 'Rani pink', hex: '#ee248b' },
+      { name: 'Beige', hex: '#e2cda6' },
       { name: 'Black', hex: '#000000' },
     ],
   },

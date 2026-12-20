@@ -38,6 +38,7 @@ export const profiles = [
 ]
 
 export const numbers = [
+  { value: '1', label: 'school, where our paths never crossed' },
   { value: 'Since 2012', label: 'known each other' },
   { value: '5', label: 'years as best friends' },
   { value: '1,000+', label: 'cups of chai and matcha' },
@@ -51,5 +52,6 @@ export const quiz = [
   { question: 'Who wins every argument?', answer: 'Manubha' },
   { question: 'Who is most likely to laugh at the wrong moment?', answer: 'Himanshu' },
   { question: 'Who is most likely to bargain while shopping?', answer: 'Himanshu' },
-  { question: 'Who is most likely to spend more time choosing a restaurant?', answer: 'Manubha' },
+  { question: 'Who takes longer to pick a restaurant?', answer: 'Manubha' },
+  { question: 'Who is most likely to try adventurous activities?', answer: 'Both of us' },
 ]
