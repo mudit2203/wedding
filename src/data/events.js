@@ -4,8 +4,9 @@
  * are shared, so they are written once below and placed on both sides.
  *
  * `sky` sets the colour of the painted sky behind each event card to match its
- * time of day. `dressCode` is the dress code, as plain text. `venue` is one
- * of `venues` below.
+ * time of day. `dressCode` is the dress code, as plain text; when it is one of
+ * `dressPalettes` below, its colour dots show beside it. `venue` is one of
+ * `venues` below.
  *
  * `art` (optional) puts a picture on the event card in place of the painted
  * sky: add public/images/celebrations/<art>-640.webp, -1080.webp and -1280.webp
@@ -41,6 +42,56 @@ export const venues = {
     name: 'The groom’s residence',
     area: 'C49 Ram Nagar, Shastri Nagar, Jaipur',
     directions: 'https://maps.app.goo.gl/usJAsq42vfr4rf5v9',
+  },
+}
+
+/*
+ * The colour dots beside each dress code, from the couple's wardrobe guide,
+ * keyed by the dress code text. `finish` dresses the dots: 'bandhej' prints
+ * tie-dye dots on them, 'shimmer' gives them a soft sparkle.
+ */
+export const dressPalettes = {
+  'Emerald Mehendi': {
+    colours: [
+      { name: 'Lime', hex: '#9eff1f' },
+      { name: 'Leaf', hex: '#7ed957' },
+      { name: 'Parrot green', hex: '#4ca626' },
+      { name: 'Olive', hex: '#457a00' },
+    ],
+  },
+  'Bandhani Swirls': {
+    finish: 'bandhej',
+    colours: [
+      { name: 'Bandhani red', hex: '#b3262e' },
+      { name: 'Kesariya orange', hex: '#e46a1f' },
+      { name: 'Rani pink', hex: '#c8306e' },
+      { name: 'Royal blue', hex: '#2b4fa8' },
+    ],
+  },
+  'Sequins & Sparkles': {
+    finish: 'shimmer',
+    colours: [
+      { name: 'Gold', hex: '#d7c559' },
+      { name: 'Deep purple', hex: '#410f57' },
+      { name: 'Pink shimmer', hex: '#e2bfd2' },
+      { name: 'Silver', hex: '#939393' },
+    ],
+  },
+  'Shades of Orange': {
+    colours: [
+      { name: 'Peach', hex: '#ffc099' },
+      { name: 'Apricot', hex: '#f6a554' },
+      { name: 'Tangerine', hex: '#f28836' },
+      { name: 'Marigold', hex: '#f9b04a' },
+    ],
+  },
+  'Timeless Traditional': {
+    colours: [
+      { name: 'Coral', hex: '#ff5757' },
+      { name: 'Maroon', hex: '#b33b49' },
+      { name: 'Rani pink', hex: '#ee248b' },
+      { name: 'Black', hex: '#000000' },
+    ],
   },
 }
 
