@@ -185,7 +185,7 @@
 
   .nav__sheet-link .hindi {
     font-size: var(--step--1);
-    color: var(--gold);
+    color: var(--gold-text);
   }
 
   .nav__sheet-link.active {

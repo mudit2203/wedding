@@ -97,7 +97,7 @@
 
 .invitation__amp {
   font-size: var(--step-3);
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .invitation__when {
@@ -228,7 +228,7 @@
 
 .families__hindi {
   font-size: var(--step-1);
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .families__title {
@@ -281,7 +281,7 @@
 }
 
 .explore__header .hindi {
-  color: var(--gold);
+  color: var(--gold-text);
   font-size: var(--step-1);
 }
 
@@ -325,7 +325,7 @@
 }
 
 .explore__hindi {
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .explore__card h3 {
