@@ -45,7 +45,7 @@ export const numbers = [
 
 // "Who is more likely to…" — tap a card to reveal the answer.
 export const quiz = [
-  { question: 'Who said “I love you” first?', answer: 'Himanshu' },
+  { question: 'Who is most likely to say, “I told you so!”', answer: 'Manubha' },
   { question: 'Who is the better dancer?', answer: 'Himanshu' },
   { question: 'Who cries at movies?', answer: 'Both of us' },
   { question: 'Who wins every argument?', answer: 'Manubha' },
