@@ -271,6 +271,10 @@
 }
 
 .postcard__dress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-2);
   margin: var(--space-2) 0 0;
   font-family: var(--font-sans);
   font-size: 0.8rem;
@@ -278,11 +282,81 @@
   color: var(--olive);
 }
 
-.postcard__dress span {
+.postcard__dress-label {
   color: var(--gold);
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-size: 0.7rem;
+}
+
+/* The dress code's colours, as small overlapping dots. */
+.postcard__swatches {
+  display: flex;
+  margin-right: var(--space-1);
+  padding-left: 4px;
+}
+
+.postcard__swatches i {
+  position: relative;
+  overflow: hidden;
+  width: 1rem;
+  height: 1rem;
+  margin-left: -4px;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background-color: var(--dot);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+}
+
+/*
+ * Bandhej: tiny tie-dye knots, each a pale ring around a speck of the cloth's
+ * own colour, in offset rows with a second, sparser layer so it never reads
+ * as plain polka dots.
+ */
+.postcard__swatches--bandhej i {
+  width: 1.15rem;
+  height: 1.15rem;
+  background-image:
+    radial-gradient(circle, var(--dot) 0 0.45px, rgb(255 244 226 / 0.95) 0.6px 1.05px, transparent 1.35px),
+    radial-gradient(circle, var(--dot) 0 0.45px, rgb(255 244 226 / 0.95) 0.6px 1.05px, transparent 1.35px),
+    radial-gradient(circle, rgb(255 228 160 / 0.9) 0 0.55px, transparent 0.9px),
+    radial-gradient(circle at 50% 45%, transparent 40%, rgb(0 0 0 / 0.14));
+  background-size: 5px 5px, 5px 5px, 7px 9px, 100% 100%;
+  background-position: 0 0, 2.5px 2.5px, 1px 3px, 0 0;
+}
+
+/* Sequins: a faint sheen on each dot and a slow glint that passes over it. */
+.postcard__swatches--shimmer i {
+  background-image: radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.55), transparent 55%);
+}
+
+.postcard__swatches--shimmer i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.75) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .postcard__swatches--shimmer i::after {
+    animation: dot-glint 4.5s ease-in-out infinite;
+  }
+
+  .postcard__swatches--shimmer i:nth-child(2)::after { animation-delay: 0.25s; }
+  .postcard__swatches--shimmer i:nth-child(3)::after { animation-delay: 0.5s; }
+  .postcard__swatches--shimmer i:nth-child(4)::after { animation-delay: 0.75s; }
+}
+
+@keyframes dot-glint {
+  0%,
+  60% {
+    transform: translateX(-120%);
+  }
+  85%,
+  100% {
+    transform: translateX(120%);
+  }
 }
 
 @media (max-width: 36rem) {

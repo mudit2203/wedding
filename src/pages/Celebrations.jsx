@@ -5,7 +5,7 @@ import PageHeader from '../components/PageHeader.jsx'
 import { placeholder } from '../components/placeholder.js'
 import { Birds, Shutters } from '../components/Scenery.jsx'
 import Reveal from '../components/Reveal.jsx'
-import { sideOrder, sides } from '../data/events.js'
+import { dressPalettes, sideOrder, sides } from '../data/events.js'
 import { lead } from '../data/lead.js'
 import previews from '../data/placeholders/celebrations.js'
 import './Celebrations.css'
@@ -33,6 +33,27 @@ function DirectionsButton({ venue }) {
       <Pin />
       Get directions
     </a>
+  )
+}
+
+function DressCode({ label }) {
+  const palette = dressPalettes[label]
+  return (
+    <p className="postcard__dress">
+      {palette && (
+        <span
+          className={`postcard__swatches${palette.finish ? ` postcard__swatches--${palette.finish}` : ''}`}
+          aria-hidden="true"
+        >
+          {palette.colours.map((colour) => (
+            <i key={colour.name} style={{ '--dot': colour.hex }} title={colour.name} />
+          ))}
+        </span>
+      )}
+      <span>
+        <span className="postcard__dress-label">Dress Code:</span> {label}
+      </span>
+    </p>
   )
 }
 
@@ -101,11 +122,7 @@ function Postcard({ event, date }) {
 
         <DirectionsButton venue={event.venue} />
 
-        {event.dressCode && (
-          <p className="postcard__dress">
-            <span>Dress Code:</span> {event.dressCode}
-          </p>
-        )}
+        {event.dressCode && <DressCode label={event.dressCode} />}
       </div>
     </article>
   )
