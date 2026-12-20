@@ -57,6 +57,12 @@
   gap: var(--space-5);
 }
 
+/* Date, time and travel mode: three across where there is room, then stacked. */
+.field-row--travel {
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: var(--space-3) var(--space-5);
+}
+
 .field label,
 .field legend {
   padding: 0;

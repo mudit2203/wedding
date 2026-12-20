@@ -17,7 +17,15 @@ const ENDPOINT = import.meta.env.VITE_RSVP_ENDPOINT
 
 const arrivalDates = ['22 January', '23 January', '24 January', '25 January', '26 January', '27 January']
 const departureDates = ['25 January', '26 January', '27 January', '28 January', '29 January']
-const timesOfDay = ['Morning', 'Afternoon', 'Evening', 'Night']
+const notSure = 'Not sure yet'
+const travelModes = ['Flight', 'Train', 'By road']
+
+// Every 15 minutes, as "6:45 AM", so guests can give their flight or train time.
+const times = Array.from({ length: 96 }, (_, index) => {
+  const hours = Math.floor(index / 4)
+  const minutes = String((index % 4) * 15).padStart(2, '0')
+  return `${hours % 12 || 12}:${minutes} ${hours < 12 ? 'AM' : 'PM'}`
+})
 
 // Solo and Partner fix the head count; Family asks for it.
 const company = [
@@ -66,27 +74,31 @@ function ThankYou({ name }) {
   )
 }
 
-/** A date and a time of day, side by side. */
-function WhenField({ id, label, dates }) {
+/** A select with a placeholder and the given options, plus "Not sure yet" for timings. */
+function Pick({ name, label, placeholder, options, unsure = true }) {
+  return (
+    <select name={name} aria-label={label} defaultValue="" required>
+      <option value="" disabled>
+        {placeholder}
+      </option>
+      {/* First, so it isn't lost at the end of the 96 times. */}
+      {unsure && <option>{notSure}</option>}
+      {options.map((option) => (
+        <option key={option}>{option}</option>
+      ))}
+    </select>
+  )
+}
+
+/** Date, time and how they travel, side by side. */
+function TravelField({ id, label, dates, modeLabel }) {
   return (
     <fieldset className="field">
       <legend>{label}</legend>
-      <div className="field-row">
-        <select id={`${id}-date`} name={`${id}Date`} aria-label={`${label}: date`} defaultValue="" required>
-          <option value="" disabled>
-            Date
-          </option>
-          {dates.map((date) => (
-            <option key={date}>{date}</option>
-          ))}
-          <option>Not sure yet</option>
-        </select>
-        <select id={`${id}-time`} name={`${id}Time`} aria-label={`${label}: time of day`} defaultValue="">
-          <option value="">Time of day</option>
-          {timesOfDay.map((time) => (
-            <option key={time}>{time}</option>
-          ))}
-        </select>
+      <div className="field-row field-row--travel">
+        <Pick name={`${id}Date`} label={`${label}: date`} placeholder="Date" options={dates} />
+        <Pick name={`${id}Time`} label={`${label}: time`} placeholder="Time" options={times} />
+        <Pick name={`${id}By`} label={`${label}: ${modeLabel}`} placeholder={modeLabel} options={travelModes} unsure={false} />
       </div>
     </fieldset>
   )
@@ -106,8 +118,10 @@ export default function Rsvp() {
       phone: form.get('phone').trim(),
       arrivalDate: form.get('arrivalDate'),
       arrivalTime: form.get('arrivalTime'),
+      arrivalBy: form.get('arrivalBy'),
       departureDate: form.get('departureDate'),
       departureTime: form.get('departureTime'),
+      departureBy: form.get('departureBy'),
       comingWith,
       guests: String(choice.guests ?? form.get('guests')),
       side: form.get('side'),
@@ -152,8 +166,8 @@ export default function Rsvp() {
                   <input id="rsvp-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" required />
                 </div>
 
-                <WhenField id="arrival" label="Date of arrival" dates={arrivalDates} />
-                <WhenField id="departure" label="Date of departure" dates={departureDates} />
+                <TravelField id="arrival" label="Arrival" dates={arrivalDates} modeLabel="Arriving by" />
+                <TravelField id="departure" label="Departure" dates={departureDates} modeLabel="Leaving by" />
 
                 <fieldset className="field">
                   <legend>Coming with</legend>

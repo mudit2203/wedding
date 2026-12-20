@@ -17,8 +17,10 @@ const COLUMNS = [
   ['Phone', 'phone'],
   ['Arrival date', 'arrivalDate'],
   ['Arrival time', 'arrivalTime'],
+  ['Arriving by', 'arrivalBy'],
   ['Departure date', 'departureDate'],
   ['Departure time', 'departureTime'],
+  ['Leaving by', 'departureBy'],
   ['Coming with', 'comingWith'],
   ['Guests', 'guests'],
   ['Side', 'side'],
@@ -65,12 +67,14 @@ function cellValue(field, raw) {
 function getSheet() {
   const book = SpreadsheetApp.getActiveSpreadsheet()
   const sheet = book.getSheetByName(SHEET_NAME) || book.getSheets()[0].setName(SHEET_NAME)
-  if (sheet.getLastRow() === 0) {
-    const header = sheet.getRange(1, 1, 1, COLUMNS.length)
-    header.setValues([COLUMNS.map(([title]) => title)])
+  // Write the header on first use, and rewrite it when COLUMNS changes.
+  const titles = COLUMNS.map(([title]) => title)
+  const header = sheet.getRange(1, 1, 1, titles.length)
+  if (header.getValues()[0].join('|') !== titles.join('|')) {
+    header.setValues([titles])
     header.setFontWeight('bold').setBackground('#dcebdd')
     sheet.setFrozenRows(1)
-    sheet.setColumnWidth(COLUMNS.length, 320)
+    sheet.setColumnWidth(titles.length, 320)
   }
   return sheet
 }
