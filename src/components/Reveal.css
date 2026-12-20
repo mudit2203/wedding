@@ -11,9 +11,9 @@
   transform: none;
 }
 
+/* Reduced motion: fade in place, without the lift. */
 @media (prefers-reduced-motion: reduce) {
   .reveal {
-    opacity: 1;
     transform: none;
   }
 }

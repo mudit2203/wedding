@@ -173,3 +173,11 @@
     justify-self: start;
   }
 }
+
+/* Reduced motion: chapters fade in without sliding. */
+@media (prefers-reduced-motion: reduce) {
+  .chapter__text,
+  .chapter--right .chapter__text {
+    transform: none;
+  }
+}
