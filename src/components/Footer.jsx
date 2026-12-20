@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { instagram, navLinks, wedding } from '../data/wedding.js'
+import InstagramIcon from './InstagramIcon.jsx'
 import LineArt from './LineArt.jsx'
 import Monogram from './Monogram.jsx'
 import './Footer.css'
@@ -17,9 +18,15 @@ export default function Footer() {
         </p>
         <p className="eyebrow footer__meta">
           <span>{wedding.dateLabel}</span>
-          <span>
+          <a
+            href={wedding.venue.directionsUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="footer__venue"
+            aria-label={`${wedding.venue.name}, ${wedding.venue.address} (opens in Google Maps)`}
+          >
             {wedding.venue.name}, {wedding.venue.address}
-          </span>
+          </a>
         </p>
         <nav className="footer__links" aria-label="Footer">
           <Link to="/" viewTransition>
@@ -34,12 +41,11 @@ export default function Footer() {
             RSVP
           </Link>
         </nav>
-        <p className="footer__hashtag">
-          {wedding.hashtag} ·{' '}
-          <a href={instagram.url} target="_blank" rel="noreferrer">
-            {instagram.handle}
-          </a>
-        </p>
+        <a href={instagram.url} target="_blank" rel="noreferrer" className="footer__instagram">
+          <InstagramIcon />
+          <span>{instagram.handle}</span>
+        </a>
+        <p className="footer__hashtag">{wedding.hashtag}</p>
       </div>
     </footer>
   )
