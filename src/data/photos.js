@@ -10,9 +10,9 @@ import previews from './placeholders/photos.js'
  */
 export const photos = {
   roka: {
-    alt: 'Manubha and Himanshu in ivory and gold in front of a floral arch',
-    ratio: '16 / 10',
-    focus: '50% 30%',
+    alt: 'Manubha and Himanshu showing their rings in front of white flowers and pampas grass',
+    ratio: '3 / 4',
+    focus: '50% 35%',
   },
   bougainvilleaBench: {
     file: 'bougainvillea-bench',
