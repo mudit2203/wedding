@@ -37,11 +37,14 @@ export const wedding = {
   families: {
     bride: {
       hindi: 'श्रीमती अंजना शर्मा एवं श्री विष्णु कुमार शर्मा की सुपुत्री',
-      english: 'Daughter of Mrs Anjana Sharma & Mr Vishnu Kumar Sharma',
+      // One parent per line on the invite card, mother first.
+      relation: 'Daughter of',
+      parents: ['Mrs Anjana Sharma', 'Mr Vishnu Kumar Sharma'],
     },
     groom: {
       hindi: 'श्रीमती सुनीता अग्रवाल एवं श्री रामनिवास गोयल के सुपुत्र',
-      english: 'Son of Mrs Sunita Agarwal & Mr Ramniwas Goyal',
+      relation: 'Son of',
+      parents: ['Mrs Sunita Agarwal', 'Mr Ramniwas Goyal'],
     },
   },
 }

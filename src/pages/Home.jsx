@@ -57,7 +57,7 @@ function Invitation() {
               <div className="invitation__person">
                 <h2 className="script">{wedding.bride}</h2>
                 <p className="hindi">{families.bride.hindi}</p>
-                <p className="eyebrow">{families.bride.english}</p>
+                <Parents family={families.bride} />
               </div>
               <p className="invitation__amp script" aria-hidden="true">
                 &amp;
@@ -65,7 +65,7 @@ function Invitation() {
               <div className="invitation__person">
                 <h2 className="script">{wedding.groom}</h2>
                 <p className="hindi">{families.groom.hindi}</p>
-                <p className="eyebrow">{families.groom.english}</p>
+                <Parents family={families.groom} />
               </div>
             </div>
 
@@ -165,6 +165,18 @@ function Explore() {
         </ul>
       </div>
     </section>
+  )
+}
+
+/** "Daughter of" / "Son of", then one parent per line, each honorific kept with its name. */
+function Parents({ family }) {
+  const [mother, father] = family.parents.map((name) => name.replace(' ', '\u00a0'))
+  return (
+    <p className="eyebrow invitation__parents">
+      <span>{family.relation}</span>
+      <span>{mother}</span>
+      <span>&amp;&nbsp;{father}</span>
+    </p>
   )
 }
 
